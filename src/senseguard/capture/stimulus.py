@@ -1,6 +1,6 @@
 """Lightweight fullscreen HDMI stimulus and 3-point gaze target controller.
 
-Designed for Raspberry Pi 4B running Streamlit headlessly while driving a
+Designed for Raspberry Pi 4B running SenseGuard headlessly while driving a
 dedicated HDMI monitor for the child via mpv (or VLC fallback). Safe no-op
 fallback when no external player is installed on a development host.
 """

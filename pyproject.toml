@@ -33,9 +33,6 @@ dependencies = [
 dev = [
     "pytest>=8.0",
 ]
-legacy = [
-    "streamlit>=1.35.0",
-]
 
 [tool.setuptools.packages.find]
 where = ["src"]

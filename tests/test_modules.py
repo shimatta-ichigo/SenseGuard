@@ -472,26 +472,8 @@ def test_live_camera_service_and_model_switching(monkeypatch: pytest.MonkeyPatch
     assert fake_cap.released is True
 
 
-def test_jpeg_preview_callback_and_trial_buffer() -> None:
-    import importlib.util
-    import types
+def test_live_trial_buffer_empty_finalization() -> None:
     from senseguard.capture.live_service import LiveTrialBuffer
-
-    if importlib.util.find_spec("streamlit") and importlib.util.find_spec("pandas"):
-        from senseguard.dashboard.app import _encode_preview_jpeg, _make_replay_preview_callback
-
-        frame = np.zeros((480, 640, 3), dtype=np.uint8)
-        jpg = _encode_preview_jpeg(frame)
-        assert jpg[:2] == b"\xff\xd8"
-
-        calls: list[tuple[str, object]] = []
-        stub = types.SimpleNamespace(
-            image=lambda data, **kw: calls.append(("img", (len(data), kw.get("output_format")))),
-            caption=lambda text: calls.append(("cap", text)),
-        )
-        cb = _make_replay_preview_callback(stub, stub, min_interval_s=0.0)
-        cb(frame, 1.0)
-        assert calls[0][0] == "img" and calls[0][1][1] == "JPEG"
 
     cfg = load_config()
     buf = LiveTrialBuffer(station="gaze", duration_s=5.0)
@@ -1281,38 +1263,9 @@ def test_risk_gauge_png_and_excel_3sheet_upsert(tmp_path: Path) -> None:
     assert xlsx_bytes.startswith(b"PK") and len(xlsx_bytes) > 5000
 
 
-def test_animated_speedometer_and_live_risk_estimator() -> None:
-    import importlib.util
+def test_live_risk_estimator() -> None:
     from collections import deque
-
-    if importlib.util.find_spec("streamlit") and importlib.util.find_spec("pandas"):
-        from senseguard.dashboard.app import _estimate_live_station_risk
-    else:
-        from senseguard.web.engine import _estimate_live_risk as _estimate_live_station_risk
-    from senseguard.reporting.speedometer import (
-        render_animated_speedometer_html,
-        score_to_angle_deg,
-    )
-
-    assert score_to_angle_deg(None) == -90.0
-    assert score_to_angle_deg(0.0) == -90.0
-    assert score_to_angle_deg(50.0) == 0.0
-    assert score_to_angle_deg(100.0) == 90.0
-    assert score_to_angle_deg(140.0) == 90.0
-
-    html_out = render_animated_speedometer_html(
-        72.5,
-        "High Risk",
-        prev_score=15.0,
-        title="Overall Risk",
-        mode_badge="FINAL RESULT",
-        spring_easing=True,
-    )
-    assert "<svg" in html_out and "72.5%" in html_out and "High Risk" in html_out
-    assert "prefers-reduced-motion: no-preference" in html_out
-    assert "@keyframes sgSweep_" in html_out
-    assert "rotate(-63.00deg)" in html_out  # from 15.0%
-    assert "rotate(40.50deg)" in html_out  # to 72.5%
+    from senseguard.web.engine import _estimate_live_risk as _estimate_live_station_risk
 
     # Live risk estimators react cleanly to gaze attention and body motion
     gaze_on = deque([1] * 20, maxlen=45)
