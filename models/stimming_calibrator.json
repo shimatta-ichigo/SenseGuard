@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "model_key": "model",
+  "weights": {
+    "kind": "standard_scaler_logistic_regression",
+    "mean": [
+      0.15341046511627907,
+      0.10593837209302323,
+      0.07107093023255814,
+      0.4040116279069768,
+      0.459136046511628,
+      0.7181930232558138
+    ],
+    "scale": [
+      0.25799442892356717,
+      0.11562242295667903,
+      0.09519036357604332,
+      0.22545297834845104,
+      0.22485830158940595,
+      0.6501495135361749
+    ],
+    "coef": [
+      0.8304532361920282,
+      0.28496368645355474,
+      0.43580532746308276,
+      0.173611361351407,
+      -0.6461120640599678,
+      0.9975455541450573
+    ],
+    "intercept": 0.7960862518854731
+  },
+  "dataset": "AV-ASD + SSBD+ + StimASD (persons==1)",
+  "feature_names": [
+    "window_hit_ratio",
+    "max_spectral_acf_product",
+    "p80_spectral_acf_product",
+    "max_peak_concentration",
+    "max_autocorr",
+    "median_detrended_ptp"
+  ],
+  "p_zero": 0.4066168888245929,
+  "p_high": 0.997204166328353,
+  "oof_cv_roc_auc": 0.7402,
+  "raw_physics_roc_auc": 0.6908,
+  "n_samples": 86,
+  "n_pos": 68,
+  "n_neg": 18
+}

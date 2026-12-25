@@ -1,0 +1,94 @@
+# SenseGuard System Configuration
+# Hardware, Signal Processing, and Decision-Level Fusion Parameters
+
+project:
+  name: "SenseGuard"
+  version: "0.1.0"
+  disclaimer: >-
+    SenseGuard is a non-invasive behavioral screening aid only. It does NOT
+    diagnose Autism Spectrum Disorder (ASD) and does not replace clinical
+    evaluation by qualified healthcare professionals.
+
+hardware:
+  # Sequential single-stream camera usage to stay within Raspberry Pi 4B CPU limits
+  gaze_camera_index: 0
+  stimming_camera_index: 0
+  balance_camera_index: 2
+  balance_camera_2_index: 4
+  frame_width: 640
+  frame_height: 480
+  target_fps: 30
+  fourcc: "MJPG"
+  audio_sample_rate: 16000
+  audio_channels: 1
+  audio_device_index: null  # null = system default contactless USB microphone
+  hdmi_display: ":0"        # X11/HDMI display used on Raspberry Pi for child stimulus playback
+  gaze_stimulus_video: "data/prompts/gaze_stimulus.mp4"
+  thermal_printer_device: "auto"           # "auto" (/dev/rfcomm0 -> /dev/usb/lp0) or explicit path
+  thermal_printer_mac: "86:67:7A:A0:30:4A" # Paired MPT-II 58 mm Bluetooth thermal printer
+  thermal_printer_columns: 32              # 58 mm Font A width (32 columns)
+  thermal_auto_print: true                 # Auto-print thermal slip once when Summary opens
+
+models:
+  face_landmarker_path: "models/face_landmarker.task"
+  pose_landmarker_path: "models/pose_landmarker_lite.task"
+  silero_vad_path: "models/silero_vad.onnx"
+  face_landmarker_url: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+  pose_landmarker_url: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+  silero_vad_url: "https://github.com/snakers4/silero-vad/raw/master/src/silero_vad/data/silero_vad.onnx"
+
+tasks:
+  gaze:
+    default_duration_s: 90.0
+    max_yaw_deg: 22.0
+    max_pitch_deg: 18.0
+    iris_margin_ratio: 0.18
+    min_detection_ratio: 0.40
+
+  stimming:
+    default_duration_s: 120.0
+    min_freq_hz: 1.5
+    max_freq_hz: 6.0
+    min_episode_duration_s: 2.0
+    window_seconds: 3.0
+    step_seconds: 0.5
+    min_normalized_amplitude: 0.25
+    min_periodicity_ratio: 0.45
+    min_peak_concentration: 0.38
+    min_autocorr: 0.25
+    risk_saturation_ratio: 0.25  # 25% of task spent in repetitive cycles -> 100 risk
+
+  audio:
+    default_duration_s: 90.0
+    multi_cue_duration_s: 15.0
+    multi_cue_times_s: [1.0, 5.5, 10.0]
+    vad_backend: "silero"         # "silero" (ONNX speech VAD with automatic RMS fallback) or "rms"
+    silero_threshold: 0.45
+    vad_energy_multiplier: 2.5
+    min_noise_floor_rms: 0.005
+    chime_echo_guard_ms: 80.0     # acoustic decay margin added after chime playback duration
+    latency_grace_ms: 800.0
+    latency_timeout_ms: 3000.0
+    f0_min_hz: 120.0
+    f0_max_hz: 600.0
+    expected_pitch_iqr_hz: 21.5   # Anchored to Zenodo 200495 TD child median F0 IQR (21.37 Hz at 16 kHz) for >=75% TD specificity
+    latency_weight: 0.60
+    prosody_weight: 0.40
+
+  balance:
+    default_duration_s: 60.0
+    beam_half_width_norm: 0.45   # normalized lateral margin relative to hip/torso scale
+    max_sway_std_norm: 0.22
+    max_shoulder_tilt_deg: 15.0
+    step_off_penalty: 25.0
+
+fusion:
+  weights:
+    gaze: 0.30
+    stimming: 0.30
+    audio: 0.25
+    balance: 0.15
+  thresholds:
+    low_max: 33.0
+    medium_max: 66.0
+  min_confidence_warning: 0.50

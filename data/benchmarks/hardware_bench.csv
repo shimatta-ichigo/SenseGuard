@@ -1,0 +1,2 @@
+timestamp_utc,host,python_version,frame_source,resolution,n_frames,face_fps,face_ms,pose_fps,pose_ms,silero_vad_5s_ms,audio_full_5s_ms,rss_mb,cpu_pct,temp_before,temp_after,throttled_after,cameras_found
+2026-12-04T03:13:04.171279+00:00,Windows AMD64,3.14.4,synthetic,640x480,30,334.19,2.99,64.7,15.46,127.31,2390.23,281.3,10.4,N/A,N/A,N/A,0

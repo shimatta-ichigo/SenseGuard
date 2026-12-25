@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "model_key": "model_1d",
+  "weights": {
+    "kind": "standard_scaler_logistic_regression",
+    "mean": [
+      0.6571384040825763
+    ],
+    "scale": [
+      0.20267039930410308
+    ],
+    "coef": [
+      -1.4110825746540283
+    ],
+    "intercept": 0.11825810529399511
+  },
+  "dataset": "Eye-Tracking ASD (Figshare 10.6084/m9.figshare.20113592)",
+  "n_subjects": 57,
+  "td_median_fix_ratio": 0.7777161867738838,
+  "asd_median_fix_ratio": 0.5945513255365913,
+  "cv_roc_auc_1d": 0.8086419753086419,
+  "cv_roc_auc_full": 0.8185185185185185
+}

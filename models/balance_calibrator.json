@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "model_key": "model",
+  "weights": {
+    "kind": "standard_scaler_logistic_regression",
+    "mean": [
+      143.6813546120352,
+      22.11439012635328,
+      0.6800006491064816,
+      0.6306763140441239
+    ],
+    "scale": [
+      29.53181778467918,
+      14.496322263633912,
+      0.5402213091816339,
+      0.7399542208265227
+    ],
+    "coef": [
+      -0.844579389449406,
+      0.3930674965368655,
+      0.24444118685062355,
+      -0.14377215128743084
+    ],
+    "intercept": 0.07698136544716232
+  },
+  "dataset": "Dryad 3D Kinect + RGB Gait ASD vs TD (DOI: 10.5061/dryad.s7h44j150)",
+  "feature_names": [
+    "elbow_angle_mean",
+    "elbow_asym_mean",
+    "wrist_height_mean",
+    "arm_spread_std"
+  ],
+  "p_zero": 0.3312631086584327,
+  "p_high": 0.9291771546306891,
+  "cv_5fold_roc_auc_rgb_mediapipe": 0.6704,
+  "cv_5fold_roc_auc_kinect_v2": 0.7338,
+  "cross_sensor_kinect_to_rgb_auc": 0.6346,
+  "cross_sensor_rgb_to_kinect_auc": 0.6596,
+  "n_subjects": 98,
+  "n_asd": 50,
+  "n_td": 48
+}

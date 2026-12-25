@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>SenseGuard: Early Behavioral Screening</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+  <!-- ===================================================================
+       NORDIC COLOR-BLOCKING ONBOARDING (CENTERED STEP 1 & STEP 2 + 4-STATION STRIP)
+       =================================================================== -->
+  <section id="viewIntro" class="sg-intro" aria-labelledby="introWelcomeTitle">
+    <!-- Full-Width Top Bar -->
+    <header class="sg-intro-topbar">
+      <div class="sg-intro-brand-row">
+        <span class="sg-brand-mark" aria-hidden="true"></span>
+        <span class="sg-display sg-intro-brand">SenseGuard</span>
+        <span class="sg-intro-sep" aria-hidden="true">|</span>
+        <span class="sg-intro-meta">Early Behavioral Screening Console</span>
+      </div>
+      <div class="sg-intro-hw-bar" role="status" aria-live="polite">
+        <span class="sg-intro-hw-item">
+          <span id="introCamDot" class="sg-status-dot"></span>
+          <span id="introHwCameras">Checking cameras...</span>
+        </span>
+        <span class="sg-intro-sep" aria-hidden="true">|</span>
+        <span class="sg-intro-hw-item">
+          <span id="introMicDot" class="sg-status-dot"></span>
+          <span id="introHwMic">Checking microphone...</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- 4-Color Nordic Architectural Ribbon -->
+    <div class="sg-nordic-ribbon" aria-hidden="true">
+      <span class="sg-rib-sky"></span>
+      <span class="sg-rib-marigold"></span>
+      <span class="sg-rib-sage"></span>
+      <span class="sg-rib-coral"></span>
+    </div>
+
+    <!-- Centered Main Stage: Step 1 (Welcome + Crimson Reminder) <-> Step 2 (Centered Child Intake) -->
+    <main class="sg-intro-main">
+      <!-- Step 1: Centered Welcome & Clinical Reminder -->
+      <div id="introStepOverview" class="sg-intro-hero">
+        <div class="sg-intro-kicker">Early Behavioral Screening Aid</div>
+        <h1 id="introWelcomeTitle" class="sg-display sg-intro-title" tabindex="-1">
+          Thank you for choosing SenseGuard
+        </h1>
+        <p class="sg-intro-subtitle">
+          A gentle, non-invasive screening aid observing eye gaze, movement, sound response, and balance.
+        </p>
+
+        <div class="sg-reminder-block" role="note" aria-labelledby="introReminderHeading">
+          <h2 id="introReminderHeading" class="sg-reminder-heading">Reminder</h2>
+          <p class="sg-reminder-text">
+            SenseGuard does not determine whether a child has autism. It is a screening aid
+            designed to help detect early behavioral signs of autism. Professional clinical
+            consultation is highly recommended.
+          </p>
+        </div>
+
+        <div id="introStartWrap" class="sg-intro-actions">
+          <button id="btnIntroStart" class="sg-intro-cta" type="button">
+            Start Screening &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Centered Child & Session Setup Form -->
+      <div id="introStepSetup" class="sg-intro-setup hidden">
+        <div class="sg-intro-setup-head">
+          <div class="sg-intro-kicker">Step 2 of 2</div>
+          <h2 id="introSetupTitle" class="sg-display sg-intro-setup-title" tabindex="-1">
+            Child &amp; Session Setup
+          </h2>
+          <p class="sg-intro-setup-sub">
+            Enter the child&rsquo;s details below to begin the screening session.
+          </p>
+        </div>
+
+        <form
+          id="introSetupForm"
+          class="sg-intro-form"
+          method="post"
+          action="/api/settings"
+          autocomplete="off"
+          aria-labelledby="introSetupTitle"
+        >
+          <div class="sg-light-field">
+            <label for="inpIntroChildId">Child Name / ID <span class="sg-req-star" aria-hidden="true">*</span></label>
+            <input
+              id="inpIntroChildId"
+              name="child_id"
+              type="text"
+              value=""
+              placeholder="Enter child name or ID"
+              maxlength="48"
+              required
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              aria-describedby="introRequiredNote"
+            />
+            <div id="introRequiredNote" class="sg-intro-req-note">
+              * Fields marked with * must be filled
+            </div>
+          </div>
+
+          <div class="sg-light-field-row-3">
+            <div class="sg-light-field">
+              <label for="inpIntroAge">Age <span class="sg-req-star" aria-hidden="true">*</span></label>
+              <input
+                id="inpIntroAge"
+                name="age_years"
+                type="number"
+                min="1"
+                max="99"
+                value=""
+                placeholder="Years"
+                required
+                autocomplete="off"
+                inputmode="numeric"
+                enterkeyhint="next"
+              />
+            </div>
+            <div class="sg-light-field">
+              <label for="inpIntroGender">Gender <span class="sg-req-star" aria-hidden="true">*</span></label>
+              <select id="inpIntroGender" name="gender" autocomplete="off" required>
+                <option value="" disabled selected>Select gender...</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="sg-light-field">
+              <label for="inpIntroFileName">Custom Save Name</label>
+              <input
+                id="inpIntroFileName"
+                name="custom_file_name"
+                type="text"
+                placeholder="Auto if blank"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="done"
+              />
+            </div>
+          </div>
+
+          <details class="sg-intro-advanced">
+            <summary>Advanced Session Options</summary>
+            <div class="sg-intro-advanced-body">
+              <div class="sg-light-field-row">
+                <div class="sg-light-field">
+                  <label for="inpIntroTrialDur">Station Duration (sec)</label>
+                  <input
+                    id="inpIntroTrialDur"
+                    name="trial_duration_s"
+                    type="number"
+                    min="5"
+                    max="60"
+                    value="15"
+                    required
+                    inputmode="numeric"
+                  />
+                </div>
+                <div class="sg-light-field">
+                  <label for="inpIntroCalibDeg">Calibration Angle (10&ndash;25 deg)</label>
+                  <input
+                    id="inpIntroCalibDeg"
+                    name="target_calib_deg"
+                    type="number"
+                    min="10"
+                    max="25"
+                    value="15"
+                    required
+                    inputmode="numeric"
+                  />
+                </div>
+              </div>
+
+              <div class="sg-light-toggle">
+                <div>
+                  <label for="chkIntroRecordVideos">Record Screening Videos to Documents</label>
+                  <div class="sg-light-toggle-sub">Auto-saves MP4 clips to Documents/SenseGuard_Recordings</div>
+                </div>
+                <input id="chkIntroRecordVideos" name="record_videos" type="checkbox" checked />
+              </div>
+
+              <div class="sg-light-toggle">
+                <div>
+                  <label for="chkIntroToddlerSkip">Toddler 12 s Auto-Skip Calibration</label>
+                  <div class="sg-light-toggle-sub">OFF by default (Strict mode)</div>
+                </div>
+                <input id="chkIntroToddlerSkip" name="toddler_auto_skip" type="checkbox" />
+              </div>
+
+              <div class="sg-light-toggle">
+                <div>
+                  <label for="chkIntroHdmi">Auto-Play HDMI Stimulus (Station 1A)</label>
+                  <div class="sg-light-toggle-sub">Plays video on connected HDMI screen</div>
+                </div>
+                <input id="chkIntroHdmi" name="auto_hdmi_stim" type="checkbox" />
+              </div>
+            </div>
+          </details>
+
+          <div id="introSetupError" class="sg-intro-error hidden" role="status" aria-live="polite"></div>
+
+          <div class="sg-intro-form-actions">
+            <button id="btnIntroBack" class="sg-intro-back" type="button">&larr; Back to Reminder</button>
+            <button id="btnIntroContinue" class="sg-intro-cta sg-intro-submit" type="submit">
+              Continue to Screening &rarr;
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Floating Hover-Reveal 4-Card Nordic Station Overview (Plain Parent & Doctor Language) -->
+      <div class="sg-intro-stations" role="region" aria-labelledby="introStationsHeading">
+        <div id="introStationsHeading" class="sg-intro-stations-heading">
+          The screening test consists of the following:
+        </div>
+        <div class="sg-intro-strip">
+          <div class="sg-intro-strip-cell sg-strip-sky" tabindex="0">
+            <div class="sg-strip-head">
+              <span class="sg-strip-num">01</span>
+              <span class="sg-display sg-strip-title">1A &middot; Eye Gaze</span>
+            </div>
+            <div class="sg-strip-desc-wrap">
+              <div class="sg-strip-desc">
+                Checks how naturally the child looks at and follows visual cues on screen.
+              </div>
+            </div>
+          </div>
+          <div class="sg-intro-strip-cell sg-strip-marigold" tabindex="0">
+            <div class="sg-strip-head">
+              <span class="sg-strip-num">02</span>
+              <span class="sg-display sg-strip-title">1B &middot; Movement</span>
+            </div>
+            <div class="sg-strip-desc-wrap">
+              <div class="sg-strip-desc">
+                Observes for repeated hand, arm, or body movements while seated comfortably.
+              </div>
+            </div>
+          </div>
+          <div class="sg-intro-strip-cell sg-strip-sage" tabindex="0">
+            <div class="sg-strip-head">
+              <span class="sg-strip-num">03</span>
+              <span class="sg-display sg-strip-title">2 &middot; Child Audio</span>
+            </div>
+            <div class="sg-strip-desc-wrap">
+              <div class="sg-strip-desc">
+                Listens for how the child responds to gentle chimes and natural voice tone.
+              </div>
+            </div>
+          </div>
+          <div class="sg-intro-strip-cell sg-strip-coral" tabindex="0">
+            <div class="sg-strip-head">
+              <span class="sg-strip-num">04</span>
+              <span class="sg-display sg-strip-title">3 &middot; Balance Beam</span>
+            </div>
+            <div class="sg-strip-desc-wrap">
+              <div class="sg-strip-desc">
+                Checks walking steadiness, posture, and balance along a low beam.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================
+       LIVE SCREENING: FULL-CANVAS HUMAN FRAME + FLOATING iOS HUD
+       =================================================================== -->
+  <section id="viewLive" class="sg-stage hidden">
+    <!-- Full-Bleed Live Camera Canvas (Binary WebSocket /ws/video + automatic /video_feed HTTP fallback) -->
+    <canvas id="liveCanvas" class="sg-video-backdrop hidden" aria-label="Live camera feed"></canvas>
+    <img id="liveMjpegImg" class="sg-video-backdrop hidden" alt="Live camera fallback feed" />
+
+    <!-- Calm Organic Fallback Silhouette When Camera Is Disconnected / Off -->
+    <div id="videoFallback" class="sg-video-fallback hidden">
+      <svg viewBox="0 0 640 420" aria-hidden="true">
+        <defs>
+          <linearGradient id="fbSil" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03" />
+          </linearGradient>
+        </defs>
+        <path d="M196 410 C210 302 258 260 320 260 C382 260 430 302 444 410 Z" fill="url(#fbSil)" />
+        <ellipse cx="320" cy="172" rx="58" ry="72" fill="url(#fbSil)" />
+      </svg>
+      <div id="videoFallbackMsg" class="sg-video-fallback-msg">Camera connecting...</div>
+    </div>
+
+    <!-- Top Floating iOS Bar -->
+    <header class="sg-topbar">
+      <div class="sg-brand">
+        <span class="sg-display sg-brand-title">SenseGuard</span>
+        <button id="btnProfileChip" class="sg-brand-meta" type="button" title="Click to edit child profile">
+          <span class="sg-prof-row"><span class="sg-prof-key">Name:</span> <span id="profNameVal">CHILD-001</span></span>
+          <span class="sg-prof-row"><span class="sg-prof-key">Age:</span> <span id="profAgeVal">4 years</span></span>
+          <span class="sg-prof-row"><span class="sg-prof-key">Gender:</span> <span id="profGenderVal">Not specified</span></span>
+        </button>
+      </div>
+
+      <nav class="sg-vibrancy sg-nav-pill sg-focus-hide" role="tablist" aria-label="Screening Stations">
+        <button class="sg-nav-btn" data-step="gaze" aria-selected="true" type="button">1A. Eye Gaze<span id="chk-gaze" class="sg-nav-check hidden">&#10003;</span></button>
+        <button class="sg-nav-btn" data-step="stimming" aria-selected="false" type="button">1B. Movement<span id="chk-stimming" class="sg-nav-check hidden">&#10003;</span></button>
+        <button class="sg-nav-btn" data-step="audio" aria-selected="false" type="button">2. Audio<span id="chk-audio" class="sg-nav-check hidden">&#10003;</span></button>
+        <button class="sg-nav-btn" data-step="balance" aria-selected="false" type="button">3. Balance<span id="chk-balance" class="sg-nav-check hidden">&#10003;</span></button>
+        <button class="sg-nav-btn" data-step="report" aria-selected="false" type="button">Summary</button>
+      </nav>
+
+      <div class="sg-top-actions">
+        <button id="btnLiveGraph" class="sg-top-btn sg-focus-hide" type="button" aria-pressed="false">Live Graph</button>
+        <button id="btnFocusToggle" class="sg-top-btn" type="button">Child Focus</button>
+        <button id="btnSettings" class="sg-top-btn sg-focus-hide" type="button">Settings</button>
+      </div>
+    </header>
+
+    <!-- True-Scale Camera-Synced Human Head-and-Shoulders Outline (Tri-State + 0.6s Lock Trace) -->
+    <div id="faceGuideOverlay" class="sg-face-guide" data-visible="false" data-state="empty" style="--lock-offset: 100;">
+      <svg id="humanOutlineSvg" class="sg-human-outline" viewBox="0 0 600 540" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <!-- Base dashed guide layer (White empty -> Amber adjust -> Faint green aligned) -->
+        <g class="sg-outline-base">
+          <path d="M 300 18 C 378 18, 422 72, 422 152 C 422 238, 376 334, 300 338 C 224 334, 178 238, 178 152 C 178 72, 222 18, 300 18 Z" />
+          <path d="M 240 312 C 238 352, 224 374, 192 384 C 104 406, 46 456, 28 540" />
+          <path d="M 360 312 C 362 352, 376 374, 408 384 C 496 406, 554 456, 572 540" />
+        </g>
+        <!-- Solid Apple Green lock progress trace layer (0.6 s Stage 0 lock & idle confirmation) -->
+        <g class="sg-outline-progress">
+          <path pathLength="100" d="M 300 18 C 378 18, 422 72, 422 152 C 422 238, 376 334, 300 338 C 224 334, 178 238, 178 152 C 178 72, 222 18, 300 18 Z" />
+          <path pathLength="100" d="M 240 312 C 238 352, 224 374, 192 384 C 104 406, 46 456, 28 540" />
+          <path pathLength="100" d="M 360 312 C 362 352, 376 374, 408 384 C 496 406, 554 456, 572 540" />
+        </g>
+      </svg>
+      <div id="faceGuideHint" class="sg-face-guide-hint">Position head and shoulders inside the outline</div>
+    </div>
+
+    <!-- Compact Framing Readiness Pill (Station 1B Movement & Station 3 Balance) -->
+    <div id="poseLiveHud" class="sg-vibrancy sg-pose-hud hidden" data-state="missing">
+      <div class="sg-pose-dot"></div>
+      <div class="sg-gaze-hud-text">
+        <div id="poseHudTitle" class="sg-gaze-hud-title">NO SUBJECT DETECTED</div>
+        <div id="poseHudDetail" class="sg-gaze-hud-metrics">Position child in camera view</div>
+      </div>
+    </div>
+
+    <!-- Live Microphone & 3-Chime Readiness HUD (Station 2 Audio) -->
+    <div id="audioLiveHud" class="sg-vibrancy sg-audio-hud hidden" data-state="standby">
+      <div class="sg-audio-hud-top">
+        <div class="sg-audio-dot"></div>
+        <div class="sg-gaze-hud-text" style="flex:1;">
+          <div id="audioHudTitle" class="sg-gaze-hud-title">MIC READY</div>
+          <div id="audioHudDetail" class="sg-gaze-hud-metrics">Listening for room baseline...</div>
+        </div>
+        <div id="audioCuePips" class="sg-cue-pips" aria-label="Chime cue progress">
+          <span class="sg-cue-pip" data-cue="1">1</span>
+          <span class="sg-cue-pip" data-cue="2">2</span>
+          <span class="sg-cue-pip" data-cue="3">3</span>
+        </div>
+      </div>
+      <div class="sg-mic-meter sg-audio-hud-meter">
+        <div id="audioHudFill" class="sg-mic-meter-fill"></div>
+        <div id="audioHudPeak" class="sg-mic-meter-peak"></div>
+      </div>
+    </div>
+
+    <!-- Degree-Level Live Gaze Attention Indicator + 2D Screen Reticle (Station 1A) -->
+    <div id="gazeLiveHud" class="sg-vibrancy sg-gaze-hud hidden" data-state="on_screen">
+      <div class="sg-gaze-dot"></div>
+      <div class="sg-gaze-hud-text">
+        <div id="gazeHudTitle" class="sg-gaze-hud-title">ON-SCREEN GAZE</div>
+        <div id="gazeHudMetrics" class="sg-gaze-hud-metrics">Yaw +0.0&deg; &middot; Pitch +0.0&deg; &middot; Iris 0.50</div>
+      </div>
+      <svg class="sg-gaze-map" viewBox="0 0 68 44" aria-label="2D gaze screen point map">
+        <!-- Monitor screen boundary [10..58, 7..37] -->
+        <rect x="10" y="7" width="48" height="30" rx="4" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2" />
+        <line x1="34" y1="7" x2="34" y2="37" stroke="rgba(255,255,255,0.14)" stroke-width="0.8" />
+        <line x1="10" y1="22" x2="58" y2="22" stroke="rgba(255,255,255,0.14)" stroke-width="0.8" />
+        <!-- Live projected gaze point -->
+        <circle id="gazeMapDot" cx="34" cy="22" r="3.6" fill="#30d158" />
+      </svg>
+    </div>
+
+    <!-- Clickable Floating 5-Point X-Layout Visual Target Ring (auto-lock + Spacebar/click override) -->
+    <button
+      id="calibTargetDot"
+      class="sg-calib-target hidden"
+      type="button"
+      data-aligned="false"
+      data-locked="false"
+      style="left:50%; top:50%;"
+      title="Click or press Spacebar to capture this calibration point immediately"
+    >
+      <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
+        <circle class="sg-ct-halo" cx="40" cy="40" r="34" />
+        <circle class="sg-ct-track" cx="40" cy="40" r="30" />
+        <circle id="calibTargetRing" class="sg-ct-prog" cx="40" cy="40" r="30" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+        <circle class="sg-ct-core" cx="40" cy="40" r="10" />
+        <path id="calibTargetCheck" class="sg-ct-check" d="M29 40.5 L36.5 48 L51.5 32.5" />
+      </svg>
+      <span id="calibTargetLabel" class="sg-ct-label">CENTER</span>
+    </button>
+
+    <!-- 2-Stage Compact Calibration Instruction Pill -->
+    <div id="calibOverlay" class="sg-vibrancy sg-center-prompt hidden">
+      <div id="calibHeadline" class="sg-display sg-calib-headline">Stage 1: Face Biometric Scan</div>
+      <div id="calibDetail" class="sg-calib-detail">Center head inside outline and hold steady (~1.5 s)</div>
+      <div id="calibHorizonWrap" class="sg-horizon-track hidden">
+        <div class="sg-horizon-center-mark"></div>
+        <div id="horizonZone" class="sg-horizon-zone" style="left: 41%;"></div>
+        <div id="horizonDot" class="sg-horizon-dot" style="left: 50%;"></div>
+      </div>
+      <div class="sg-hold-bar">
+        <div id="calibHoldFill" class="sg-hold-fill"></div>
+      </div>
+      <div class="sg-calib-footer">
+        <span id="calibYawText">Stage 1 · Scan</span>
+        <span id="calibStepText">Face Scan</span>
+        <div class="sg-calib-footer-actions">
+          <button id="btnCalibCapture" class="sg-capture-pill hidden" type="button">Capture (Space)</button>
+          <button id="btnSkipCalib" class="sg-skip-link" type="button">Skip (Child Refused)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Smooth 3 s Smart Auto-Flow Transition Cue -->
+    <div id="transitionOverlay" class="sg-vibrancy sg-center-prompt hidden">
+      <div id="transitionHeadline" class="sg-display sg-calib-headline">Starting Next Station...</div>
+      <div id="transitionDetail" class="sg-calib-detail">Stay seated in front of the camera</div>
+    </div>
+
+    <!-- Floating Left & Right Live Percentage Telemetry (Bright-Lab Frosted Scrims) -->
+    <div class="sg-middle-grid sg-focus-hide">
+      <!-- LEFT: Visual Stations (1A & 1B %) -->
+      <aside class="sg-side-rail">
+        <div class="sg-side-heading">Visual Stations (%)</div>
+
+        <div id="blk-gaze" class="sg-station-block" data-active="true" data-step="gaze">
+          <div class="sg-station-top">
+            <span>1A &middot; Eye Gaze</span>
+            <span class="sg-station-wt">30%</span>
+          </div>
+          <div id="pct-gaze" class="sg-station-pct">--<span>%</span></div>
+          <div class="sg-meter"><div id="bar-gaze" class="sg-meter-fill"></div></div>
+          <div id="cls-gaze" class="sg-station-meta" style="color: rgba(255,255,255,0.72);">Ready</div>
+          <div id="sub-gaze" class="sg-station-sub">2-stage scan + 5-pt X-grid</div>
+          <button class="sg-cite-trigger" data-cite="gaze" type="button">Classes &amp; Citation &rsaquo;</button>
+        </div>
+
+        <hr class="sg-side-divider" />
+
+        <div id="blk-stimming" class="sg-station-block" data-active="false" data-step="stimming">
+          <div class="sg-station-top">
+            <span>1B &middot; Movement</span>
+            <span class="sg-station-wt">30%</span>
+          </div>
+          <div id="pct-stimming" class="sg-station-pct">--<span>%</span></div>
+          <div class="sg-meter"><div id="bar-stimming" class="sg-meter-fill"></div></div>
+          <div id="cls-stimming" class="sg-station-meta" style="color: rgba(255,255,255,0.72);">Ready</div>
+          <div id="sub-stimming" class="sg-station-sub">1.5-6.0 Hz upper-body</div>
+          <button class="sg-cite-trigger" data-cite="stimming" type="button">Classes &amp; Citation &rsaquo;</button>
+        </div>
+      </aside>
+
+      <!-- OPEN CENTER SPACE SO THE HUMAN FRAME STAYS UNOBSTRUCTED -->
+      <div class="sg-center-void"></div>
+
+      <!-- RIGHT: Audio & Motor Stations (2 & 3 %) -->
+      <aside class="sg-side-rail sg-right-align">
+        <div class="sg-side-heading">Audio &amp; Motor (%)</div>
+
+        <div id="blk-audio" class="sg-station-block" data-active="false" data-step="audio">
+          <div class="sg-station-top">
+            <span class="sg-station-wt">25%</span>
+            <span>2 &middot; Child Audio</span>
+          </div>
+          <div id="pct-audio" class="sg-station-pct">--<span>%</span></div>
+          <div class="sg-meter"><div id="bar-audio" class="sg-meter-fill"></div></div>
+          <div id="cls-audio" class="sg-station-meta" style="color: rgba(255,255,255,0.72);">Ready</div>
+          <div id="sub-audio" class="sg-station-sub">3-chime response &amp; pitch</div>
+          <button class="sg-cite-trigger" data-cite="audio" type="button">Classes &amp; Citation &rsaquo;</button>
+        </div>
+
+        <hr class="sg-side-divider" />
+
+        <div id="blk-balance" class="sg-station-block" data-active="false" data-step="balance">
+          <div class="sg-station-top">
+            <span class="sg-station-wt">15%</span>
+            <span>3 &middot; Balance Beam</span>
+          </div>
+          <div id="pct-balance" class="sg-station-pct">--<span>%</span></div>
+          <div class="sg-meter"><div id="bar-balance" class="sg-meter-fill"></div></div>
+          <div id="cls-balance" class="sg-station-meta" style="color: rgba(255,255,255,0.72);">Ready</div>
+          <div id="sub-balance" class="sg-station-sub">Full-body stability</div>
+          <button class="sg-cite-trigger" data-cite="balance" type="button">Classes &amp; Citation &rsaquo;</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Toggleable Real-Time Interactive Signal Graph (Zoom / Drag-Pan / Crosshair) -->
+    <div id="liveGraphDrawer" class="sg-vibrancy sg-live-graph hidden sg-focus-hide" aria-label="Real-time signal oscilloscope">
+      <div class="sg-live-graph-head">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <span id="liveGraphTitle" class="sg-live-graph-title">1A Eye Gaze &middot; Live Signal</span>
+          <span id="liveGraphVal" class="sg-live-graph-val">--</span>
+        </div>
+        <div class="sg-live-graph-tools">
+          <button id="btnLgZoomOut" class="sg-chart-btn sg-chart-btn-dark" type="button" title="Zoom out">&minus;</button>
+          <button id="btnLgZoomIn" class="sg-chart-btn sg-chart-btn-dark" type="button" title="Zoom in">+</button>
+          <button id="btnLgFollow" class="sg-chart-btn sg-chart-btn-dark is-active" type="button" title="Snap back to real time">Live</button>
+          <button id="btnLgClear" class="sg-chart-btn sg-chart-btn-dark" type="button" title="Clear trace">Clear</button>
+          <button id="btnLgClose" class="sg-chart-btn sg-chart-btn-dark" type="button" title="Hide Live Graph">&times;</button>
+        </div>
+      </div>
+      <div id="liveGraphHost" class="sg-live-graph-host"></div>
+      <div class="sg-live-graph-hint">Scroll to zoom &middot; Drag to pan back in time &middot; Double-click for Live</div>
+    </div>
+
+    <!-- Bottom Floating Sculptural Speedometer & Primary Action Dock -->
+    <div class="sg-dock-wrap sg-focus-hide">
+      <div id="liveNotice" class="sg-vibrancy sg-notice-strip hidden"></div>
+
+      <div class="sg-vibrancy sg-dock">
+        <!-- Precision 60 fps Moving-Arrow Risk Speedometer -->
+        <div class="sg-dock-gauge">
+          <svg viewBox="0 0 240 120" width="100%" style="overflow: visible;" role="img" aria-label="Live Risk Speedometer">
+            <defs>
+              <linearGradient id="sgArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#30d158" />
+                <stop offset="35%" stop-color="#30d158" />
+                <stop offset="53%" stop-color="#ff9f0a" />
+                <stop offset="69%" stop-color="#ff9f0a" />
+                <stop offset="84%" stop-color="#ff453a" />
+                <stop offset="100%" stop-color="#ff453a" />
+              </linearGradient>
+            </defs>
+            <path d="M 28 106 A 92 92 0 0 1 212 106" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="8" stroke-linecap="round" />
+            <path d="M 28 106 A 92 92 0 0 1 212 106" fill="none" stroke="url(#sgArcGrad)" stroke-width="8" stroke-linecap="round" />
+            <g id="dockTicks"></g>
+            <g transform="translate(120, 106)">
+              <g id="liveNeedle" transform="rotate(-90)">
+                <line x1="0" y1="0" x2="0" y2="-74" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+                <polygon points="0,-88 -5,-70 0,-74 5,-70" fill="#ffffff" />
+              </g>
+              <circle cx="0" cy="0" r="5" fill="#ffffff" />
+              <circle cx="0" cy="0" r="2" fill="#1c1c1e" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Bold Numeric Readout + Live Recording / Audio Bar -->
+        <div class="sg-dock-readout">
+          <div id="dockKicker" class="sg-dock-kicker">Screening Risk &middot; READY</div>
+          <div class="sg-dock-score-row">
+            <span id="dockScore" class="sg-display sg-dock-score">0.0%</span>
+            <span id="dockBand" class="sg-dock-band">Ready</span>
+          </div>
+          <div id="dockStatus" class="sg-dock-status">Position child gently in front of the screen.</div>
+          <div id="dockRecBar" class="sg-rec-bar hidden">
+            <div id="dockRecFill" class="sg-rec-fill"></div>
+          </div>
+        </div>
+
+        <!-- Smart Single-Click Primary Action -->
+        <div class="sg-dock-actions">
+          <button id="btnPrimaryAction" class="sg-btn-white" type="button">Start Screening</button>
+          <div style="display:flex; gap:12px;">
+            <button id="btnRunCurrentOnly" class="sg-dock-sublink" type="button">Run This Station</button>
+            <button id="btnGoSummary" class="sg-dock-sublink" type="button">Summary &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SUMMARY / ZERO-SCROLL 16:9 DESKTOP DASHBOARD & DETAIL MODAL
+       =================================================================== -->
+  <section id="viewReport" class="sg-summary hidden">
+    <!-- Top Compact Header Bar -->
+    <header class="sg-summary-header">
+      <div class="sg-summary-head-main">
+        <div class="sg-summary-title-row">
+          <div id="sumHeaderMeta" class="sg-summary-kicker">SenseGuard &middot; Screening Summary</div>
+          <h1 class="sg-display sg-summary-title">Overall Screening Risk</h1>
+        </div>
+        <dl class="sg-summary-details" aria-label="Child and session details">
+          <div class="sg-summary-detail-item">
+            <dt>Name:</dt>
+            <dd id="sumNameVal">CHILD-001</dd>
+          </div>
+          <div class="sg-summary-detail-item">
+            <dt>Age:</dt>
+            <dd id="sumAgeVal">4 years</dd>
+          </div>
+          <div class="sg-summary-detail-item">
+            <dt>Gender:</dt>
+            <dd id="sumGenderVal">Not specified</dd>
+          </div>
+          <div class="sg-summary-detail-item">
+            <dt>Session:</dt>
+            <dd id="sumSessionVal">Pending</dd>
+          </div>
+          <div class="sg-summary-detail-item">
+            <dt>Date:</dt>
+            <dd id="sumDateVal">Pending</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="sg-summary-head-actions">
+        <button id="btnSumReset" class="sg-link-blue sg-link-muted" type="button">New Session</button>
+        <button id="btnBackLive" class="sg-link-blue" type="button">&larr; Live Camera</button>
+      </div>
+    </header>
+
+    <!-- Non-Scrolling 2-Column Split Workspace -->
+    <div class="sg-summary-workspace">
+      <!-- LEFT MAIN PANE: Animated Speedometer + Single Save & Print Card + 4-Station Strip + Disclaimer -->
+      <main class="sg-summary-main">
+        <div class="sg-summary-hero">
+          <svg class="sg-summary-gauge-svg" viewBox="0 0 360 162" role="img" aria-label="Overall Risk Speedometer">
+            <path d="M 56 146 A 124 124 0 0 1 304 146" fill="none" stroke="#e5dfd3" stroke-width="10" stroke-linecap="round" />
+            <path d="M 56 146 A 124 124 0 0 1 304 146" fill="none" stroke="url(#sgArcGrad)" stroke-width="10" stroke-linecap="round" />
+            <g id="reportTicks"></g>
+            <g transform="translate(180, 146)">
+              <g id="reportNeedle" transform="rotate(-90)">
+                <line x1="0" y1="0" x2="0" y2="-98" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round" />
+                <polygon points="0,-114 -6,-94 0,-98 6,-94" fill="#1c1917" />
+              </g>
+              <circle cx="0" cy="0" r="5.5" fill="#1c1917" />
+              <circle cx="0" cy="0" r="2.2" fill="#ffffff" />
+            </g>
+          </svg>
+
+          <div id="sumScore" class="sg-display sg-summary-score">--%</div>
+          <div id="sumBand" class="sg-summary-band" style="color:#57534e;">No stations recorded yet</div>
+          <div id="sumFusionRef" class="sg-summary-ref"></div>
+          <div id="sumSaveToast" class="sg-summary-toast hidden" role="status" aria-live="polite"></div>
+
+          <div class="sg-summary-actions">
+            <button id="btnOpenExportModal" class="sg-save-print-card" data-open-report="export" type="button">
+              <div>
+                <div class="sg-save-print-title">Save &amp; Print Report</div>
+                <div class="sg-save-print-sub">JSON &middot; PDF &middot; Excel (.xlsx) &middot; Thermal Slip &middot; Print Summary</div>
+              </div>
+              <span class="sg-save-print-arrow">Open &rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact 4-Station Glance Strip (Click any tile -> Per-Station Signal & Biomarker Analysis) -->
+        <div class="sg-mini-stations" aria-label="Per-station scores at a glance">
+          <button class="sg-mini-st sg-mini-gaze" data-open-report="stations" type="button">
+            <div class="sg-mini-st-k">1A &middot; Eye Gaze</div>
+            <div id="sumMiniScore-gaze" class="sg-mini-st-v">--%</div>
+            <div id="sumMiniBand-gaze" class="sg-mini-st-b">Pending</div>
+          </button>
+          <button class="sg-mini-st sg-mini-stimming" data-open-report="stations" type="button">
+            <div class="sg-mini-st-k">1B &middot; Movement</div>
+            <div id="sumMiniScore-stimming" class="sg-mini-st-v">--%</div>
+            <div id="sumMiniBand-stimming" class="sg-mini-st-b">Pending</div>
+          </button>
+          <button class="sg-mini-st sg-mini-audio" data-open-report="stations" type="button">
+            <div class="sg-mini-st-k">2 &middot; Child Audio</div>
+            <div id="sumMiniScore-audio" class="sg-mini-st-v">--%</div>
+            <div id="sumMiniBand-audio" class="sg-mini-st-b">Pending</div>
+          </button>
+          <button class="sg-mini-st sg-mini-balance" data-open-report="stations" type="button">
+            <div class="sg-mini-st-k">3 &middot; Balance Beam</div>
+            <div id="sumMiniScore-balance" class="sg-mini-st-v">--%</div>
+            <div id="sumMiniBand-balance" class="sg-mini-st-b">Pending</div>
+          </button>
+        </div>
+
+        <div id="sumDisclaimer" class="sg-disclaimer"></div>
+      </main>
+
+      <!-- RIGHT COMPRESSED SIDE RAIL: 6 Equal-Height Clickable Nordic Cards -->
+      <aside class="sg-summary-rail" aria-label="Detailed report sections">
+        <div class="sg-rail-kicker">
+          <span>Detailed Analysis &amp; Records</span>
+          <span>Click any card to inspect</span>
+        </div>
+
+        <div class="sg-rail-cards">
+          <button id="cardSumFusion" class="sg-sum-card sg-sum-card-fusion" data-open-report="fusion" type="button">
+            <div class="sg-sum-card-copy">
+              <div class="sg-sum-card-title">Multi-Modal Fusion Profile</div>
+              <div class="sg-sum-card-sub">4-domain risk fingerprint &amp; weighted contribution breakdown</div>
+            </div>
+            <div class="sg-sum-card-right">
+              <span id="badgeSumFusion" class="sg-sum-card-badge">0/4</span>
+              <span class="sg-sum-card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </button>
+
+          <button id="cardSumStations" class="sg-sum-card sg-sum-card-stations" data-open-report="stations" type="button">
+            <div class="sg-sum-card-copy">
+              <div class="sg-sum-card-title">Per-Station Signal &amp; Biomarkers</div>
+              <div class="sg-sum-card-sub">Interactive zoom &amp; pan signal graphs for 1A, 1B, 2, and 3</div>
+            </div>
+            <div class="sg-sum-card-right">
+              <span id="badgeSumStations" class="sg-sum-card-badge">0/4 Charts</span>
+              <span class="sg-sum-card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </button>
+
+          <button id="cardSumRecords" class="sg-sum-card sg-sum-card-records" data-open-report="records" type="button">
+            <div class="sg-sum-card-copy">
+              <div class="sg-sum-card-title">Recorded Sessions Log</div>
+              <div class="sg-sum-card-sub">Saved Excel &amp; JSON history (click any session to load)</div>
+            </div>
+            <div class="sg-sum-card-right">
+              <span id="badgeSumRecords" class="sg-sum-card-badge">0 Sessions</span>
+              <span class="sg-sum-card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </button>
+
+          <button id="cardSumVideos" class="sg-sum-card sg-sum-card-videos" data-open-report="videos" type="button">
+            <div class="sg-sum-card-copy">
+              <div class="sg-sum-card-title">Saved Videos &amp; Audio Folders</div>
+              <div class="sg-sum-card-sub">Station MP4 &amp; WAV recordings with one-click ZIP download</div>
+            </div>
+            <div class="sg-sum-card-right">
+              <span id="badgeSumVideos" class="sg-sum-card-badge">0 Files</span>
+              <span class="sg-sum-card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </button>
+
+          <button id="cardSumExaminer" class="sg-sum-card sg-sum-card-examiner" data-open-report="examiner" type="button">
+            <div class="sg-sum-card-copy">
+              <div class="sg-sum-card-title">Examiner &amp; Research Proof</div>
+              <div class="sg-sum-card-sub">AI training pipeline, ROC-AUC curves, citations &amp; raw JSON</div>
+            </div>
+            <div class="sg-sum-card-right">
+              <span id="badgeSumExaminer" class="sg-sum-card-badge">4 Models</span>
+              <span class="sg-sum-card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </button>
+
+          <button id="cardSumFlags" class="sg-sum-card sg-sum-card-flags" data-open-report="flags" type="button">
+            <div class="sg-sum-card-copy">
+              <div class="sg-sum-card-title">Session Notices &amp; Quality Flags</div>
+              <div class="sg-sum-card-sub">Calibration confidence, framing alerts &amp; age-scope notices</div>
+            </div>
+            <div class="sg-sum-card-right">
+              <span id="badgeSumFlags" class="sg-sum-card-badge">0 Notices</span>
+              <span class="sg-sum-card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Native Click-to-Open Report Detail Modal -->
+  <dialog id="reportDetailModal" class="sg-report-modal" closedby="any" aria-labelledby="reportDetailTitle">
+    <div class="sg-report-modal-head">
+      <div class="sg-report-modal-head-top">
+        <h2 id="reportDetailTitle" class="sg-display sg-report-modal-title">Multi-Modal Decision-Level Fusion Screening Profile</h2>
+        <form method="dialog" style="margin:0;">
+          <button class="sg-report-modal-close" type="submit">Close (Esc)</button>
+        </form>
+      </div>
+      <div class="sg-report-modal-tabs" role="tablist" aria-label="Switch report section">
+        <button class="sg-report-modal-tab" data-rtab="export" aria-selected="false" type="button">Save &amp; Print</button>
+        <button class="sg-report-modal-tab" data-rtab="fusion" aria-selected="true" type="button">Fusion Profile</button>
+        <button class="sg-report-modal-tab" data-rtab="stations" aria-selected="false" type="button">Per-Station Analysis</button>
+        <button class="sg-report-modal-tab" data-rtab="records" aria-selected="false" type="button">Sessions Log</button>
+        <button class="sg-report-modal-tab" data-rtab="videos" aria-selected="false" type="button">Videos &amp; Audio</button>
+        <button class="sg-report-modal-tab" data-rtab="examiner" aria-selected="false" type="button">Examiner Proof</button>
+        <button class="sg-report-modal-tab" data-rtab="flags" aria-selected="false" type="button">Notices &amp; Flags</button>
+      </div>
+    </div>
+
+    <div class="sg-report-modal-body">
+      <!-- PANEL 1: Save & Print Report -->
+      <div id="rpanel-export" class="sg-report-panel hidden">
+        <div class="sg-export-grid">
+          <button id="btnSaveRecords" class="sg-export-opt is-primary" type="button">
+            <div>
+              <div class="sg-export-title">Save Records (JSON + PDF + Excel)</div>
+              <div class="sg-export-sub">Write session JSON, 2-page clinical PDF, and update cumulative Excel log on device</div>
+            </div>
+            <span class="sg-export-tag">Save All</span>
+          </button>
+
+          <button id="btnPrintThermal" class="sg-export-opt" type="button">
+            <div>
+              <div class="sg-export-title">Print Thermal Slip</div>
+              <div class="sg-export-sub">Print compact 58 mm ESC/POS summary slip for parent or examiner</div>
+            </div>
+            <span class="sg-export-tag">58 mm</span>
+          </button>
+
+          <button id="btnPrintSummary" class="sg-export-opt" type="button">
+            <div>
+              <div class="sg-export-title">Print Summary</div>
+              <div class="sg-export-sub">Open formatted A4 browser report with gauge and station charts</div>
+            </div>
+            <span class="sg-export-tag">A4 Print</span>
+          </button>
+
+          <a id="btnDlPdf" class="sg-export-opt" href="/api/export/pdf">
+            <div>
+              <div class="sg-export-title">Download PDF</div>
+              <div class="sg-export-sub">Download 2-page Parent Summary &amp; Technical Appendix PDF</div>
+            </div>
+            <span class="sg-export-tag">.PDF</span>
+          </a>
+
+          <a id="btnDlExcel" class="sg-export-opt" href="/api/export/excel">
+            <div>
+              <div class="sg-export-title">Download Excel (.xlsx)</div>
+              <div class="sg-export-sub">Download structured multi-session records workbook with citations</div>
+            </div>
+            <span class="sg-export-tag">.XLSX</span>
+          </a>
+        </div>
+        <div id="modalExportToast" class="sg-export-toast hidden" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- PANEL 2: Combined Multi-Modal Decision-Level Fusion Graph -->
+      <div id="rpanel-fusion" class="sg-report-panel">
+        <div id="sumFusionSection" class="sg-modal-section">
+          <div class="sg-chart-section-head">
+            <div>
+              <div id="sumFusionFormula" class="sg-fusion-formula">Complete at least one station to compute multi-modal fusion.</div>
+            </div>
+            <div class="sg-band-legend" aria-label="Risk thresholds">
+              <span><i style="background:#1e7e34;"></i>Low &le;33%</span>
+              <span><i style="background:#b25e00;"></i>Medium 34-66%</span>
+              <span><i style="background:#c92a2a;"></i>High &gt;66%</span>
+            </div>
+          </div>
+          <div class="sg-fusion-panels">
+            <div class="sg-chart-panel">
+              <div class="sg-chart-kicker">4-Domain Behavioral Risk Fingerprint</div>
+              <div id="sumRadarBox" class="sg-svg-host"></div>
+            </div>
+            <div class="sg-chart-panel">
+              <div class="sg-chart-kicker">Weighted Fusion Contribution (30% Gaze + 30% Move + 25% Audio + 15% Balance)</div>
+              <div id="sumContribBox" class="sg-svg-host"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: 4 Per-Station Real-Signal Graphical Analysis Charts (2x2 Grid) -->
+      <div id="rpanel-stations" class="sg-report-panel hidden">
+        <div id="sumStationsGrid" class="sg-charts-grid"></div>
+      </div>
+
+      <!-- PANEL 4: Live Multi-Session Excel Records Table -->
+      <div id="rpanel-records" class="sg-report-panel hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
+          <span style="font-size:12.5px; color:var(--nordic-muted);">Click any saved session row to load it onto the main speedometer and close this sheet.</span>
+          <button id="btnRefreshRecords" class="sg-link-blue" style="font-size:12.5px;" type="button">Refresh</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="sg-table">
+            <thead>
+              <tr>
+                <th>Session ID</th>
+                <th>Child</th>
+                <th>Overall</th>
+                <th>Band</th>
+                <th>1A Gaze</th>
+                <th>1B Move</th>
+                <th>2 Audio</th>
+                <th>3 Balance</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTbody">
+              <tr><td colspan="8" style="color:#8e8e93;">Loading saved records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PANEL 5: Saved Screening Videos & Audio Folders -->
+      <div id="rpanel-videos" class="sg-report-panel hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:6px;">
+          <div id="videosDirNote" style="font-size:12px; color:#57534e;">Folder: Documents/SenseGuard_Recordings</div>
+          <button id="btnRefreshVideos" class="sg-link-blue" style="font-size:12.5px;" type="button">Refresh</button>
+        </div>
+        <div id="videosFoldersHost" class="sg-rec-folders">
+          <div style="font-size:13px; color:#8e8e93;">Loading station recording folders...</div>
+        </div>
+      </div>
+
+      <!-- PANEL 6: Examiner & Research Proof -->
+      <div id="rpanel-examiner" class="sg-report-panel hidden">
+        <details id="examinerDetails" class="sg-examiner-details" open>
+          <summary style="font-size:14px; font-weight:700; color:#1c1917; cursor:pointer;">
+            Examiner &amp; Research Proof (AI Training Pipeline, ROC-AUC Graphs, Full Citations &amp; Raw JSON)
+          </summary>
+          <div id="examinerContent" style="margin-top:14px;">
+            <p style="font-size:13px; color:#57534e;">Loading examiner proof...</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- PANEL 7: Session Notices & Quality Flags -->
+      <div id="rpanel-flags" class="sg-report-panel hidden">
+        <div id="sumFlagsBlock" class="sg-chart-panel">
+          <div class="sg-chart-kicker">Session Quality Notices &amp; Clinical Scope Flags</div>
+          <ul id="sumFlagsList" style="margin:0; padding-left:18px; font-size:13.5px; color:#1c1917; line-height:1.65;">
+            <li style="color:#57534e;">No quality flags for this session.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Floating Citation & Multi-Class Info Sheet -->
+  <div id="citePopover" class="sg-vibrancy sg-cite-popover hidden">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+      <strong id="citeTitle" style="font-size:13px;"></strong>
+      <button id="btnCiteClose" style="background:none; border:none; color:#52b788; font-weight:700; cursor:pointer;" type="button">Done</button>
+    </div>
+    <p id="citeClasses" style="margin:8px 0 6px 0; color:rgba(255,255,255,0.90);"></p>
+    <p id="citeRefs" style="margin:0; color:rgba(255,255,255,0.68); font-size:11.5px;"></p>
+  </div>
+
+  <!-- Native Modal <dialog> for Settings, Hardware (Mic & Cameras) & Dataset Replay Proof -->
+  <dialog id="settingsModal" class="sg-modal" aria-labelledby="settingsHeading">
+    <div class="sg-modal-head">
+      <h2 id="settingsHeading" class="sg-display" style="margin:0; font-size:16px;">Settings &amp; Hardware</h2>
+      <button id="btnCloseSettings" style="background:none; border:none; color:#52b788; font-size:13.5px; font-weight:700; cursor:pointer;" type="button">Done</button>
+    </div>
+
+    <div class="sg-modal-tabs" role="tablist">
+      <button class="sg-modal-tab" data-mtab="profile" aria-selected="true" type="button">Child &amp; Flow</button>
+      <button class="sg-modal-tab" data-mtab="hardware" aria-selected="false" type="button">Mic &amp; Cameras</button>
+      <button class="sg-modal-tab" data-mtab="replay" aria-selected="false" type="button">Dataset Replay</button>
+    </div>
+
+    <!-- Tab 1: Child Profile & Calibration -->
+    <div id="mtab-profile" class="sg-modal-body">
+      <div class="sg-field">
+        <label for="inpChildId">Child Name / ID</label>
+        <input id="inpChildId" type="text" value="CHILD-001" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" />
+      </div>
+      <div class="sg-field-row">
+        <div class="sg-field">
+          <label for="inpAge">Age</label>
+          <input id="inpAge" type="number" min="1" max="99" value="4" autocomplete="off" />
+        </div>
+        <div class="sg-field">
+          <label for="inpGender">Gender</label>
+          <select id="inpGender" name="gender" autocomplete="off">
+            <option value="">Not specified</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+      <div class="sg-field-row">
+        <div class="sg-field">
+          <label for="inpTrialDur">Station Duration (sec)</label>
+          <input id="inpTrialDur" type="number" min="5" max="60" value="15" />
+        </div>
+        <div class="sg-field">
+          <label for="inpCalibDeg">Calibration Angle (10-25 deg)</label>
+          <input id="inpCalibDeg" type="number" min="10" max="25" value="15" />
+        </div>
+      </div>
+      <div class="sg-field">
+        <label for="inpFileName">Custom Save Name</label>
+        <input id="inpFileName" type="text" placeholder="Auto if blank" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" />
+      </div>
+      <div class="sg-toggle-row">
+        <div>
+          <div style="font-weight:600;">Record Screening Videos to Documents</div>
+          <div style="font-size:11.5px; color:rgba(255,255,255,0.56);">Auto-saves MP4 clips to Documents/SenseGuard_Recordings</div>
+        </div>
+        <input id="chkRecordVideos" type="checkbox" checked />
+      </div>
+      <div class="sg-toggle-row">
+        <div>
+          <div style="font-weight:600;">Toddler 10 s Auto-Skip Calibration</div>
+          <div style="font-size:11.5px; color:rgba(255,255,255,0.56);">OFF by default (Strict mode for Dr.'s demo)</div>
+        </div>
+        <input id="chkToddlerSkip" type="checkbox" />
+      </div>
+      <div class="sg-toggle-row">
+        <div>
+          <div style="font-weight:600;">Auto-Play HDMI Stimulus (Station 1A)</div>
+          <div style="font-size:11.5px; color:rgba(255,255,255,0.56);">Plays video on connected HDMI screen</div>
+        </div>
+        <input id="chkHdmi" type="checkbox" />
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:10px; padding-top:6px;">
+        <button id="btnResetInModal" class="sg-top-btn" style="background:rgba(255,69,58,0.22); color:#ff7b72;" type="button">Reset Session</button>
+        <button id="btnApplySettings" class="sg-btn-blue" type="button">Apply Settings</button>
+      </div>
+    </div>
+
+    <!-- Tab 2: Live Microphone & Camera Pickers -->
+    <div id="mtab-hardware" class="sg-modal-body hidden">
+      <div class="sg-field">
+        <label for="selMic">Microphone Input Device (Station 2 Audio)</label>
+        <select id="selMic" name="audio_device_index"></select>
+      </div>
+      <div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <button id="btnTestMic" class="sg-btn-blue" type="button">Start Live Mic Test</button>
+          <span id="micTestStatus" role="status" aria-live="polite" style="font-size:12px; color:rgba(255,255,255,0.72);">Ready (continuous live monitor)</span>
+        </div>
+        <div class="sg-mic-meter">
+          <div id="micTestFill" class="sg-mic-meter-fill"></div>
+          <div id="micTestPeak" class="sg-mic-meter-peak"></div>
+        </div>
+      </div>
+      <div id="hwCamStatus" role="status" aria-live="polite" style="font-size:12px; font-weight:600; color:rgba(255,255,255,0.78); padding:8px 12px; border-radius:10px; background:rgba(255,255,255,0.07);">
+        Checking live camera status...
+      </div>
+      <div class="sg-field">
+        <label for="selCamGaze">Station 1 Webcam (1A Eye Gaze / 1B Movement)</label>
+        <select id="selCamGaze" name="gaze_cam_index">
+          <option value="auto">Config Default (Cam 0)</option>
+          <option value="0">Camera 0</option>
+          <option value="2">Camera 2</option>
+          <option value="4">Camera 4</option>
+        </select>
+      </div>
+      <div class="sg-field-row">
+        <div class="sg-field">
+          <label for="selCamBalance">Station 3 Balance Cam 1 (Front / Left)</label>
+          <select id="selCamBalance" name="balance_cam_index">
+            <option value="auto">Config Default (Cam 2)</option>
+            <option value="0">Camera 0</option>
+            <option value="2">Camera 2</option>
+            <option value="4">Camera 4</option>
+          </select>
+        </div>
+        <div class="sg-field">
+          <label for="selCamBalance2">Station 3 Balance Cam 2 (Side / Right)</label>
+          <select id="selCamBalance2" name="balance_cam2_index">
+            <option value="auto">Config Default (Cam 4)</option>
+            <option value="off">Disabled (Single Camera)</option>
+            <option value="0">Camera 0</option>
+            <option value="2">Camera 2</option>
+            <option value="4">Camera 4</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button id="btnSwapBalanceCams" class="sg-top-btn" style="font-size:12px; padding:6px 12px;" type="button">Swap Balance Cam 1 / Cam 2</button>
+      </div>
+      <div class="sg-toggle-row">
+        <label for="chkCamOn" style="font-weight:600; cursor:pointer;">Keep Live Camera ON</label>
+        <input id="chkCamOn" name="camera_enabled" type="checkbox" checked />
+      </div>
+      <hr style="border:none; border-top:1px solid rgba(255,255,255,0.12); margin:2px 0;" />
+      <div class="sg-field">
+        <label for="selThermalPrinter">Thermal Receipt Printer (58 mm ESC/POS)</label>
+        <select id="selThermalPrinter" name="thermal_printer_device">
+          <option value="auto">Auto (/dev/rfcomm0 or /dev/usb/lp0)</option>
+        </select>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <button id="btnTestPrinter" class="sg-top-btn" type="button">Test Thermal Print</button>
+        <span id="printerTestStatus" role="status" aria-live="polite" style="font-size:12px; color:rgba(255,255,255,0.72);">Checking thermal printer...</span>
+      </div>
+      <div class="sg-toggle-row">
+        <label for="chkAutoPrintThermal" style="font-weight:600; cursor:pointer;">Auto-Print Thermal Slip on Summary</label>
+        <input id="chkAutoPrintThermal" name="auto_print_thermal" type="checkbox" checked />
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:10px;">
+        <button id="btnRefreshHw" class="sg-top-btn" type="button">Rescan Devices</button>
+        <button id="btnApplyHw" class="sg-btn-blue" type="button">Save Hardware</button>
+      </div>
+    </div>
+
+    <!-- Tab 3: Live Public Dataset Proof & File Upload Replay -->
+    <div id="mtab-replay" class="sg-modal-body hidden">
+      <div class="sg-field">
+        <label for="selDatasetClip">1-Click Public Dataset Proof (AV-ASD / SSBD+ / StimASD)</label>
+        <select id="selDatasetClip"></select>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <button id="btnRunDataset" class="sg-btn-blue" type="button">Run Selected Clip</button>
+        <span id="replayStatus" style="font-size:12px; color:rgba(255,255,255,0.72);">Proves High vs Low scoring live</span>
+      </div>
+
+      <hr style="border:none; border-top:1px solid rgba(255,255,255,0.12); margin:4px 0;" />
+
+      <div class="sg-field-row">
+        <div class="sg-field">
+          <label for="selUploadStation">Upload Custom File for Station</label>
+          <select id="selUploadStation">
+            <option value="gaze">1A. Eye Gaze (.mp4)</option>
+            <option value="stimming">1B. Movement (.mp4)</option>
+            <option value="audio">2. Child Audio (.wav)</option>
+            <option value="balance">3. Balance Beam (.mp4)</option>
+          </select>
+        </div>
+        <div class="sg-field">
+          <label for="inpUploadOnset">Audio Cue Onset ms (optional)</label>
+          <input id="inpUploadOnset" type="number" min="0" value="0" />
+        </div>
+      </div>
+      <div class="sg-field">
+        <input id="inpUploadFile" type="file" accept=".mp4,.avi,.mov,.gif,.wav" style="color:#ffffff; font-size:12.5px;" />
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button id="btnRunUpload" class="sg-btn-blue" type="button">Analyze Uploaded File</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

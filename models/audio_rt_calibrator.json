@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "model_key": "model_1d",
+  "weights": {
+    "kind": "standard_scaler_logistic_regression",
+    "mean": [
+      1.1560227295490026
+    ],
+    "scale": [
+      0.38624613045805195
+    ],
+    "coef": [
+      0.3713228921701418
+    ],
+    "intercept": -0.007753557201412542
+  },
+  "extra_weights": {
+    "model_3d": {
+      "kind": "standard_scaler_logistic_regression",
+      "mean": [
+        1.1560227295490022,
+        0.5596435796977638,
+        0.09187426383134718
+      ],
+      "scale": [
+        0.38624613045805195,
+        0.39482957024261134,
+        0.12727806450019596
+      ],
+      "coef": [
+        -0.03661699288225834,
+        0.5477442176728139,
+        0.21408668079663887
+      ],
+      "intercept": 0.0034352566590490114
+    }
+  },
+  "dataset": "AVSRT-Autism (Figshare 10.6084/m9.figshare.19706680)",
+  "feature_names_3d": [
+    "median_delay_ratio",
+    "iqr_delay_ratio",
+    "miss_rate"
+  ],
+  "nt_median_ms": 324.21875,
+  "asd_median_ms": 380.859375,
+  "nt_iqr_ratio_median": 0.3810240963855422,
+  "p_at_nt_baseline": 0.4606445531337423,
+  "p_at_nt_baseline_3d": 0.40513670554249825,
+  "roc_auc_cv": 0.5869084475895621,
+  "roc_auc_full_cv": 0.6638409749864858,
+  "n_subjects": 409
+}
