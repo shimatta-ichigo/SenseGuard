@@ -3,24 +3,55 @@
 [![CI](https://github.com/shimatta-ichigo/SenseGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/shimatta-ichigo/SenseGuard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1E4D3E.svg)](LICENSE)
 
-**SenseGuard** is an offline, non-invasive multi-modal behavioral screening research prototype for observing early Autism Spectrum Disorder (ASD) indicators on CPU-only edge hardware (Raspberry Pi 4 Model B, 8 GB). It fuses four contactless behavioral modalities (eye gaze tracking, repetitive upper-body movement, auditory reaction and vocal prosody, and dual-camera postural balance) into a calibrated `0-100` decision-level screening risk index with automated clinical reporting and 58 mm thermal receipt printing.
+SenseGuard is an offline, non-invasive multi-modal behavioral screening prototype built for CPU-only edge hardware (Raspberry Pi 4 Model B, 8 GB, `aarch64`). It combines four contactless behavioral assessments (eye gaze tracking, repetitive upper-body movement, auditory reaction and vocal prosody, and dual-camera postural balance) into a calibrated `0-100` screening risk index with local PDF, Excel, JSON, station-folder recording archive, and 58 mm Bluetooth ESC/POS thermal receipt output.
 
-> **Clinical Disclaimer:** SenseGuard is an early behavioral screening research aid only. It does **not** diagnose Autism Spectrum Disorder (ASD) and does not replace standardized clinical assessment by qualified healthcare professionals.
+> **Clinical Scope:** SenseGuard is an early behavioral screening research aid only. It does **not** diagnose Autism Spectrum Disorder (ASD) and does not replace standardized clinical evaluation by qualified healthcare professionals.
 
-## Project Context & Personal Contributions
+## Project Context & Contributions
 
-Developed as a team Integrated Design Project (IDP) at the Faculty of Electronics and Computer Technology and Engineering (FTKEK), Universiti Teknikal Malaysia Melaka (UTeM). While physical enclosure and balance-beam fabrication were shared across the team, my personal contributions covered the end-to-end software, AI/ML, and edge integration stack:
+Built as a team Integrated Design Project (IDP) at the Faculty of Electronics and Computer Technology and Engineering (FTKEK), Universiti Teknikal Malaysia Melaka (UTeM). Physical enclosure and pine balance-beam fabrication were shared across the team; personal engineering scope covered the software, signal processing, dataset calibration, and Raspberry Pi hardware integration:
 
-- Multi-modal signal processing and portable JSON calibration pipeline across 9 public ASD/TD research datasets (cross-validated ROC-AUC, 95% bootstrap CIs, Youden operating points, and cross-sensor Kinect-to-RGB validation).
-- Hands-free 2-stage 5-point 2D affine webcam gaze calibration, dual-camera BlazePose balance tracking, and contactless Silero VAD v5 + Librosa pYIN audio analysis.
-- Offline Starlette + Uvicorn ASGI web console (`src/senseguard/web/`), binary WebSocket streaming, zero-scroll 16:9 Summary dashboard, per-station recording archive with ZIP export, and pure-Python Bluetooth RFCOMM ESC/POS thermal receipt printing.
-- Automated verification suite (`64` unit and ASGI integration tests) and Raspberry Pi 4B `aarch64` deployment automation.
+- Multi-modal feature extraction and portable JSON calibration across 9 public ASD/TD research cohorts (cross-validated ROC-AUC, 95% stratified bootstrap CIs, Youden thresholds, and cross-sensor Kinect-to-RGB evaluation).
+- Hands-free two-stage 5-point 2D affine webcam gaze calibration, dual-camera BlazePose balance tracking, and contactless Silero VAD v5 plus Librosa pYIN audio analysis.
+- Offline Starlette and Uvicorn ASGI console (`src/senseguard/web/`), binary WebSocket video streaming, zero-scroll 16:9 Summary dashboard, per-station recording ZIP exports, and pure-Python Bluetooth RFCOMM ESC/POS printing.
+- Automated test suite (`64` unit and ASGI integration tests) and Raspberry Pi 4B `aarch64` provisioning and deployment scripts.
 
 ## System Architecture
 
-![SenseGuard Edge Hardware and Offline Inference Architecture](docs/figures/fig_hardware_architecture.png)
+```mermaid
+flowchart LR
+  subgraph IN["Sensor Inputs (4x Pi USB Ports, 1.2 A Shared Rail)"]
+    C0["USB Cam 0 (Front Desk)\n1A Gaze + 1B Motion\n720p MJPG"]
+    MIC["USB Condenser Mic\n2 Audio Response\n16 kHz / 48 kHz PCM"]
+    C2["USB Cam 2 (Beam Front)\n3 Balance View 1\n640x480 @ 15 fps"]
+    C4["USB Cam 4 (Beam Side)\n3 Balance View 2\n640x480 @ 15 fps"]
+  end
 
-## Offline Clinical Console (Face-Free Synthetic Demo)
+  subgraph PI["Raspberry Pi 4 Model B (8 GB, aarch64, Offline)"]
+    T1["Pretrained Edge Backbones\nFaceLandmarker (478 lm)\nBlazePose Lite (33 lm)\nSilero VAD v5 (ONNX)"]
+    T2["Signal Extraction & JSON Calibrators\n5-pt 2D Affine Gaze | 1.5-6.0 Hz FFT\npYIN F0 | 4x NumPy Logistic Scorers"]
+    FUS["Renormalized Late Fusion\n0.30 Gaze + 0.30 Move\n+ 0.25 Audio + 0.15 Balance"]
+    SRV["Starlette + Uvicorn ASGI\nBinary /ws/video | Telemetry /ws\nPDF, Excel, ZIP, ESC/POS"]
+    T1 --> T2 --> FUS --> SRV
+  end
+
+  subgraph OUT["Outputs & Peripherals"]
+    UI["Operator Web Console\nZero-Scroll 16:9 Summary\nOffline Fonts & Zoom Plots"]
+    HDMI["HDMI Child Display\n720p Stimulus + Audio Chimes"]
+    PRT["MPT-II 58 mm Thermal Printer\n32-Col ESC/POS Slip\nDedicated 5V / 2A Power"]
+  end
+
+  C0 -->|V4L2 USB| T1
+  MIC -->|ALSA / PortAudio| T1
+  C2 -->|V4L2 USB| T1
+  C4 -->|V4L2 USB| T1
+
+  SRV <-->|"Wi-Fi LAN (HTTP + WS)"| UI
+  SRV -->|"Micro-HDMI"| HDMI
+  SRV -.->|"Bluetooth SPP (/dev/rfcomm0)"| PRT
+```
+
+## Offline Console (Synthetic `DEMO-01` Session)
 
 | Step 1: Screening Consent & Clinical Reminder | Zero-Scroll 16:9 Summary Dashboard (`DEMO-01`) |
 | :---: | :---: |
@@ -28,46 +59,49 @@ Developed as a team Integrated Design Project (IDP) at the Faculty of Electronic
 
 ## Quantitative Validation & Ablation Summary
 
-Rather than training deep networks from scratch on small pediatric samples, SenseGuard pairs frozen pretrained edge backbones (`MediaPipe FaceLandmarker`, `BlazePose Lite`, `Silero VAD v5 ONNX`) with portable pure-NumPy calibrated logistic scorers (`models/*_calibrator.json`, `<= 1e-12` parity with `scikit-learn`) combined via renormalized decision-level fusion (`0.30 Gaze + 0.30 Movement + 0.25 Audio + 0.15 Balance`). Full mathematical definitions, dataset DOIs, and within-ASD longitudinal severity validations (ASDSpeech `r = 0.6297` at T2; DREAM `n = 61`) are documented in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+Rather than training end-to-end deep networks on small pediatric samples, SenseGuard pairs frozen pretrained edge backbones (`MediaPipe FaceLandmarker`, `BlazePose Lite`, `Silero VAD v5 ONNX`) with portable pure-NumPy logistic calibrators (`models/*_calibrator.json`, `<= 1e-12` numerical parity with `scikit-learn`) combined via renormalized decision-level fusion (`0.30 Gaze + 0.30 Movement + 0.25 Audio + 0.15 Balance`). Full equations, all 12 ablation tracks, within-ASD severity validations (ASDSpeech `r = 0.6297` at T2; DREAM `n = 61`), and dataset DOIs are documented in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
-| Station | Public Calibration Cohort | Raw / Baseline AUC | Deployed AUC (95% Bootstrap CI) | Youden Sens / Spec |
+| Station | Public Calibration Cohort | Reference / Baseline AUC | Deployed AUC (95% Bootstrap CI) | Youden Sens / Spec |
 | :--- | :--- | :---: | :---: | :---: |
-| **1A. Eye Gaze (30%)** | Figshare 20113592 (`n = 57`) | `0.8086` (1D) | **`0.8185`** (`0.693-0.925`) | `0.741` / `0.867` |
-| **1A. External Gen.** | NIH Movie 15 Hz (`n = 99`) | N/A | **`0.6975`** (`0.580-0.809`) | `0.528` / `0.873` |
-| **1B. Movement (30%)** | AV-ASD + SSBD+ + StimASD (`n = 86`) | `0.6908` (physics) | **`0.7402`** (`0.616-0.848`) | `0.529` / `0.944` |
-| **2. Child Audio (25%)** | AVSRT-Autism (`n = 409`) | `0.5869` (1-chime) | **`0.6638`** (`0.610-0.717`) | `0.661` / `0.622` |
-| **3. Balance Beam (15%)** | Dryad Gait RGB (`n = 98`) | `0.5156` (physics) | **`0.6704`** (`0.553-0.789`) | `0.660` / `0.813` |
+| 1A. Eye Gaze (30%) | Figshare 20113592 (`n = 57`) | `0.8185` (3-feature ref) | **`0.8086`** (`0.684-0.914`) | `0.741` / `0.800` |
+| 1A. External Eval | NIH Movie 15 Hz (`n = 99`) | N/A | **`0.6975`** (`0.580-0.809`) | `0.528` / `0.873` |
+| 1B. Movement (30%) | AV-ASD + SSBD+ + StimASD (`n = 86`) | `0.6908` (raw physics) | **`0.7402`** (`0.616-0.848`) | `0.529` / `0.944` |
+| 2. Child Audio (25%) | AVSRT-Autism (`n = 409`) | `0.5869` (1-chime 1D) | **`0.6638`** (`0.610-0.717`) | `0.661` / `0.622` |
+| 3. Balance Beam (15%) | Dryad Gait RGB (`n = 98`) | `0.5156` (raw physics) | **`0.6704`** (`0.553-0.789`) | `0.660` / `0.813` |
 
-On Station 3 (Dryad Gait), the deployed monocular RGB MediaPipe model (`AUC 0.6704`) recovers 91% of the 3D Kinect v2 upper bound (`AUC 0.7338`) and generalizes across sensors (`Kinect -> RGB 0.6346`, `RGB -> Kinect 0.6596`).
+Station 1A intentionally deploys the 1D fixation-ratio model (`model_1d`, `AUC 0.8086` in `models/gaze_calibrator.json`) rather than the 3-feature reference (`AUC 0.8185`) because webcam gaze capture at 15-30 Hz lacks the high-rate saccade and fixation-duration precision of laboratory eye trackers. On Station 3 (Dryad Gait), the deployed monocular RGB MediaPipe model (`AUC 0.6704`) recovers 91% of the 3D Kinect v2 upper bound (`AUC 0.7338`) and transfers across sensors (`Kinect -> RGB 0.6346`, `RGB -> Kinect 0.6596`).
 
 ![Four-Station ROC Curves](docs/figures/fig_roc_curves_4stations.png)
 
 ![Station Calibration AUC and Bootstrap 95% CI](docs/figures/fig_calibration_auc_ci.png)
 
-## Key Engineering Trade-Offs
+## Implementation Notes
 
-- **Starlette Binary WebSockets over Streamlit:** Replaced an early Streamlit prototype with Starlette + Uvicorn (`/ws/video`, `/ws`), eliminating full-script UI reruns and sustaining low-latency camera tracking, 5-point calibration, and 60 fps spring-physics gauges on Raspberry Pi 4B.
-- **Portable JSON Weights over Pickled Models:** Live calibrators store `StandardScaler + LogisticRegression` coefficients as plain JSON evaluated in NumPy, preventing cross-architecture `joblib`/`scikit-learn` deserialization failures between Windows x86_64 and Pi `aarch64`.
-- **Bluetooth RFCOMM Printer Isolation:** All four Raspberry Pi 4B USB ports are occupied by three webcams and one contactless USB microphone under a shared 1.2 A USB rail limit. Driving the 5V 2A MPT-II 58 mm ESC/POS thermal printer over Bluetooth Classic SPP (`/dev/rfcomm0`) with dedicated power prevents brownouts and preserves all four USB sensing ports.
-- **Patient Privacy by Design:** Screening sessions run 100% offline with zero cloud telemetry, ephemeral rotated form input names (`autocomplete="off"`) plus Chromium `--incognito` kiosk mode to prevent browser form-history leakage of prior children's names, and station-organized local recordings (`1A_Eye_Gaze/`, `1B_Movement/`, `2_Child_Audio/`, `3_Balance_Beam/`).
+The console backend (`src/senseguard/web/server.py`, `engine.py`) uses Starlette and Uvicorn with separate binary WebSocket video streaming (`/ws/video`) and JSON telemetry (`/ws`). This replaces an earlier Streamlit prototype that introduced full-script reruns during live tracking and 5-point gaze calibration.
+
+Live station calibrators export `StandardScaler` and `LogisticRegression` parameters to plain JSON under `models/*_calibrator.json` and evaluate them in pure NumPy. Storing raw coefficients avoids `joblib` and `scikit-learn` version or architecture deserialization failures between Windows `x86_64` development hosts and Raspberry Pi `aarch64` deployments.
+
+On Raspberry Pi 4B, three USB webcams and one contactless USB condenser microphone occupy all four USB ports under a shared 1.2 A rail limit. Driving the 5V 2A MPT-II 58 mm thermal printer (`src/senseguard/reporting/thermal_printer.py`) over Bluetooth Classic SPP (`/dev/rfcomm0`) with dedicated power avoids USB bus brownouts and leaves all four USB ports free for sensors.
+
+All processing runs locally with no outbound network calls. Child intake fields use `autocomplete="off"` with ephemeral rotated input names (`src/senseguard/web/static/app.js`), paired with Chromium `--incognito` kiosk launch (`scripts/run_pi.sh`), so browser form autofill does not retain prior participants' names. Recordings save locally under station folders (`1A_Eye_Gaze/`, `1B_Movement/`, `2_Child_Audio/`, `3_Balance_Beam/`).
 
 ## Limitations & Clinical Scope
 
-- Calibrators are trained on heterogeneous public proxy datasets rather than a unified prospective clinical cohort completing all four tasks together; live fusion weights and thresholds require prospective recalibration against ADOS-2.
-- Auditory latency calibration maps spoken chime responses onto AVSRT button-press reaction distributions, and balance posture calibration maps narrow-beam walking onto Dryad flat-floor gait data.
-- Current norms target ages `2-6` years under controlled indoor lighting and low ambient noise; IRB approval and guardian consent are mandatory before clinical trials. See [docs/METHODOLOGY.md](docs/METHODOLOGY.md#5-limitations-and-clinical-translation-requirements) for full caveats.
+Calibrators are trained on separate public research cohorts rather than a single prospective pediatric cohort completing all four tasks together, so fusion weights and band cutoffs require prospective recalibration against ADOS-2. Auditory latency calibration maps spoken chime responses onto AVSRT button-press distributions, and balance posture calibration maps narrow-beam walking onto Dryad flat-floor gait trials.
+
+Current prosody and motor norms target ages `2-6` years under controlled indoor lighting and low background noise. Institutional Review Board (IRB) approval and guardian consent are mandatory before clinical trials. On-device Raspberry Pi 4B FPS and thermal telemetry are collected via `scripts/bench_pi.py --live-camera 0` (the committed `data/benchmarks/hardware_bench.csv` currently records a Windows desktop synthetic smoke run only). See [docs/METHODOLOGY.md](docs/METHODOLOGY.md#5-limitations-and-clinical-translation-requirements) for full caveats.
 
 ## Repository Layout
 
 ```text
-.github/workflows/ci.yml              Automated Ubuntu CI (compileall, JS syntax, DOM parity, pytest)
+.github/workflows/ci.yml              Ubuntu CI (compileall, JS syntax, DOM parity, pytest)
 CITATION.cff                          Academic citation metadata (GitHub "Cite this repository")
 LICENSE                               MIT License
 config/settings.yaml                  Hardware, signal processing, and fusion thresholds
-docs/METHODOLOGY.md                   Architecture, fusion equations, ablation tables, DOIs & limitations
-docs/figures/                         Hardware schematic, face-free UI captures, ROC-AUC & CI figures
+docs/METHODOLOGY.md                   Fusion equations, 12-track ablation table, DOIs & caveats
+docs/figures/                         Face-free UI screenshots, ROC-AUC and bootstrap CI figures
 models/*_calibrator.json              Portable pure-NumPy calibrated scoring weights
-scripts/                              Model fetcher, Pi setup/deploy, Bluetooth printer service, training/eval
+scripts/                              Model fetcher, Pi setup/deploy, BT printer service, training/eval
 src/senseguard/capture/               Camera streaming, audio I/O, HDMI stimulus, station-folder recorder
 src/senseguard/modules/               Gaze, stimming, audio/VAD, and balance feature extractors
 src/senseguard/fusion/                Renormalized decision-level fusion and clinical taxonomy
@@ -91,7 +125,7 @@ pytest -q
 python -m senseguard.web --port 8000 --open
 ```
 
-`scripts/download_models.py` downloads the three frozen Tier 1 model binaries (`face_landmarker.task`, `pose_landmarker_lite.task`, `silero_vad.onnx`), which are intentionally excluded from Git. Re-running dataset calibration and paper figure generation requires placing the public cohorts cited in [docs/METHODOLOGY.md](docs/METHODOLOGY.md) under `data/datasets/` and running `scripts/train_from_datasets.py`, `scripts/eval_public_datasets.py`, and `scripts/generate_paper_figures.py`.
+`scripts/download_models.py` fetches the three frozen pretrained binaries (`face_landmarker.task`, `pose_landmarker_lite.task`, `silero_vad.onnx`), which are excluded from Git. Reproducing dataset calibration and paper figures requires placing the public cohorts cited in [docs/METHODOLOGY.md](docs/METHODOLOGY.md) under `data/datasets/` and running `scripts/train_from_datasets.py`, `scripts/eval_public_datasets.py`, and `scripts/generate_paper_figures.py`.
 
 ### Raspberry Pi 4B (`aarch64`) Deployment
 

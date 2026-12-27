@@ -33,7 +33,7 @@ The fused score maps to three interpretable risk bands: **Low Risk** (`0.0-33.0%
 
 ### Station 1A: Eye Gaze Tracking (30%)
 
-A hands-free two-stage calibration locks face framing inside a camera-synced outline, then fits a decoupled 3-parameter per-axis 2D affine screen mapping across 5 X-layout calibration targets (center + 4 corners) combining relative iris displacement with head yaw/pitch (`-rel_pitch` under MediaPipe OpenGL `+Y = up` coordinates), gated by per-axis reprojection error checks. During the screening trial, off-screen gaze aversion ratio, aversion episode count, and longest sustained fixation feed the calibrated 1D/multi-feature gaze scorer (`models/gaze_calibrator.json`).
+A hands-free two-stage calibration locks face framing inside a camera-synced outline, then fits a decoupled 3-parameter per-axis 2D affine screen mapping across 5 X-layout calibration targets (center + 4 corners) combining relative iris displacement with head yaw/pitch (`-rel_pitch` under MediaPipe OpenGL `+Y = up` coordinates), gated by per-axis reprojection error checks. During the screening trial, off-screen gaze aversion ratio, aversion episode count, and longest sustained fixation are logged, and on-screen fixation ratio is scored by the deployed 1D logistic calibrator (`model_1d` in `models/gaze_calibrator.json`, `AUC 0.8086`), while the 3-feature eye-tracker model (`AUC 0.8185`) is retained as an offline benchmark reference.
 
 ### Station 1B: Repetitive Upper-Body Movement (30%)
 
@@ -53,8 +53,8 @@ All metrics below are reproduced directly by `scripts/train_from_datasets.py`, `
 
 | Station | Track / Ablation | Subjects / Clips (`+` / `-`) | ROC-AUC | 95% Bootstrap CI | Youden Sens / Spec | Youden F1 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| 1A. Eye Gaze | Figshare 20113592 (1D Fixation Ratio) | 57 (27 / 30) | `0.8086` | `0.684-0.914` | `0.741` / `0.800` | `0.755` |
-| 1A. Eye Gaze | Figshare 20113592 (3-Feature Multi) | 57 (27 / 30) | `0.8185` | `0.693-0.925` | `0.741` / `0.867` | `0.784` |
+| 1A. Eye Gaze | Figshare 20113592 (1D Fixation Ratio, Deployed) | 57 (27 / 30) | `0.8086` | `0.684-0.914` | `0.741` / `0.800` | `0.755` |
+| 1A. Eye Gaze | Figshare 20113592 (3-Feature Multi, Ref.) | 57 (27 / 30) | `0.8185` | `0.693-0.925` | `0.741` / `0.867` | `0.784` |
 | 1A. Eye Gaze | NIH Movie Eye-Tracking (15 Hz External) | 99 (36 / 63) | `0.6975` | `0.580-0.809` | `0.528` / `0.873` | `0.603` |
 | 1B. Movement | AV-ASD + SSBD+ + StimASD (Raw Physics) | 86 (68 / 18) | `0.6908` | `0.576-0.787` | `0.485` / `0.889` | `0.641` |
 | 1B. Movement | AV-ASD + SSBD+ + StimASD (GroupKFold Cal.) | 86 (68 / 18) | `0.7402` | `0.616-0.848` | `0.529` / `0.944` | `0.686` |

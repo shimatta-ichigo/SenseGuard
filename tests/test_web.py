@@ -1851,6 +1851,8 @@ def test_summary_noscroll_dashboard_and_report_detail_modal() -> None:
 
         assert "Save &amp; Print Report" in report_slice
         assert 'data-open-report="export"' in report_slice
+        assert 'id="sgReportArcGrad"' in report_slice
+        assert 'url(#sgReportArcGrad)' in report_slice
         assert "btnSaveRecords" not in report_slice  # moved cleanly into modal Save & Print panel
 
         # Native <dialog id="reportDetailModal"> attributes, 7 tabs, and all preserved panel IDs

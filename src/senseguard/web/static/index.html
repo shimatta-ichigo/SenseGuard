@@ -631,8 +631,18 @@
       <main class="sg-summary-main">
         <div class="sg-summary-hero">
           <svg class="sg-summary-gauge-svg" viewBox="0 0 360 162" role="img" aria-label="Overall Risk Speedometer">
+            <defs>
+              <linearGradient id="sgReportArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#30d158" />
+                <stop offset="35%" stop-color="#30d158" />
+                <stop offset="53%" stop-color="#ff9f0a" />
+                <stop offset="69%" stop-color="#ff9f0a" />
+                <stop offset="84%" stop-color="#ff453a" />
+                <stop offset="100%" stop-color="#ff453a" />
+              </linearGradient>
+            </defs>
             <path d="M 56 146 A 124 124 0 0 1 304 146" fill="none" stroke="#e5dfd3" stroke-width="10" stroke-linecap="round" />
-            <path d="M 56 146 A 124 124 0 0 1 304 146" fill="none" stroke="url(#sgArcGrad)" stroke-width="10" stroke-linecap="round" />
+            <path d="M 56 146 A 124 124 0 0 1 304 146" fill="none" stroke="url(#sgReportArcGrad)" stroke-width="10" stroke-linecap="round" />
             <g id="reportTicks"></g>
             <g transform="translate(180, 146)">
               <g id="reportNeedle" transform="rotate(-90)">
