@@ -9,7 +9,7 @@
 
 ## Project Context & Personal Contributions
 
-Developed as a team Integrated Design Project (IDP) at the Faculty of Electronics and Computer Technology and Engineering (FTKEK), Universiti Teknikal Malaysia Melaka (UTeM). While physical enclosure and balance-beam fabrication were shared across the team, **Fath Shahril** led and implemented the end-to-end software, AI/ML, and edge integration stack:
+Developed as a team Integrated Design Project (IDP) at the Faculty of Electronics and Computer Technology and Engineering (FTKEK), Universiti Teknikal Malaysia Melaka (UTeM). While physical enclosure and balance-beam fabrication were shared across the team, my personal contributions covered the end-to-end software, AI/ML, and edge integration stack:
 
 - Multi-modal signal processing and portable JSON calibration pipeline across 9 public ASD/TD research datasets (cross-validated ROC-AUC, 95% bootstrap CIs, Youden operating points, and cross-sensor Kinect-to-RGB validation).
 - Hands-free 2-stage 5-point 2D affine webcam gaze calibration, dual-camera BlazePose balance tracking, and contactless Silero VAD v5 + Librosa pYIN audio analysis.
