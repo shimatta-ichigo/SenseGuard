@@ -49,7 +49,7 @@ Synchronized front (`Cam 2`) and side (`Cam 4`) RGB streams at `640x480 @ 15 fps
 
 ## 4. Public Dataset Cross-Validation and Ablation Results
 
-All metrics below are reproduced directly by `scripts/train_from_datasets.py`, `scripts/eval_public_datasets.py`, and `scripts/generate_paper_figures.py` (logged in `data/datasets/paper_metrics_table.csv` and `data/datasets/calibration_report.json`):
+All metrics below are reproduced directly by `scripts/train_from_datasets.py`, `scripts/eval_public_datasets.py`, and `scripts/generate_paper_figures.py` (logged in [data/datasets/paper_metrics_table.csv](../data/datasets/paper_metrics_table.csv) and [data/datasets/calibration_report.json](../data/datasets/calibration_report.json)):
 
 | Station | Track / Ablation | Subjects / Clips (`+` / `-`) | ROC-AUC | 95% Bootstrap CI | Youden Sens / Spec | Youden F1 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -79,16 +79,37 @@ All metrics below are reproduced directly by `scripts/train_from_datasets.py`, `
 4. **Environmental Sensitivity:** Webcam gaze tracking and contactless audio depend on stable front lighting, controlled background noise, and cooperative framing; automatic confidence gating flags low-quality trials rather than forcing predictions.
 5. **Governance Prerequisite:** Formal Institutional Review Board (IRB) approval, guardian informed consent, and prospective clinical sensitivity/specificity validation against ADOS-2 are mandatory before any clinical deployment.
 
-## 6. Key References and Dataset DOIs
+## 6. Open Public Datasets and Reproducibility Sources
+
+Raw third-party datasets (`~8.93 GB` total) are intentionally excluded from Git to respect third-party human-subjects redistribution licenses and GitHub file size limits. Only the trained portable calibrators (`models/*_calibrator.json`) and aggregate evaluation logs (`data/datasets/paper_metrics_table.{csv,json}`, `data/datasets/calibration_report.json`) are committed. `scripts/train_from_datasets.py` automatically downloads the open-access cohorts below (Dryad `Dataset-2.rar` requires manual download and extraction under `data/datasets/dryad_kinect/Dataset/`):
+
+| # | Dataset | Station / Role | Evaluated Cohort | Local Subfolder | Source / DOI |
+| :-: | :--- | :--- | :---: | :--- | :--- |
+| 1 | Eye-Tracking ASD (Figshare 20113592) | 1A Eye Gaze calibration (`gaze_calibrator.json`) | `n = 57` (`27` ASD / `30` TD) | `data/datasets/eyetracking_figshare/` | [DOI: 10.6084/m9.figshare.20113592](https://doi.org/10.6084/m9.figshare.20113592) |
+| 2 | NIH Movie Eye-Tracking (15 Hz) | 1A Eye Gaze external webcam-rate validation | `n = 99` (`36` ASD / `63` TD) | `data/datasets/nih_eyetracking/` | [DOI: 10.35092/yhjc.c.4741556](https://doi.org/10.35092/yhjc.c.4741556) |
+| 3 | AV-ASD | 1B Movement calibration & negative background clips | `48` clips (`18` stim + `18` bg + `12` aux) | `data/datasets/av_asd_clips/` | [github.com/ShijianDeng/AV-ASD](https://github.com/ShijianDeng/AV-ASD) |
+| 4 | SSBD+ (IIIT-B SARL) | 1B Movement arm-flapping clips (`stimming_calibrator.json`) | `15` single-person clips | `data/datasets/ssbd_plus_clips/` | [github.com/sarl-iiitb/ssbdplus-dataset](https://github.com/sarl-iiitb/ssbdplus-dataset) |
+| 5 | StimASD | 1B Movement (flapping, headbanging, rocking) & toe-walking eval | `50` single-person clips (`35` stim + `15` toe) | `data/datasets/stimasd/` | [github.com/iris-zhaoyx/StimASD](https://github.com/iris-zhaoyx/StimASD) |
+| 6 | AVSRT-Autism | 2 Child Audio reaction-time calibration (`audio_rt_calibrator.json`) | `n = 409` (`171` ASD / `238` NT) | `data/datasets/avsrt_autism/` | [DOI: 10.6084/m9.figshare.19706680](https://doi.org/10.6084/m9.figshare.19706680) |
+| 7 | Children Speech Recording (Zenodo 200495) | 2 Child Audio TD vocal pitch (`F0 IQR = 21.5 Hz`) anchor at 16 kHz | `62` voiced clips (of `671` WAVs) | `data/datasets/zenodo_child_speech/` | [DOI: 10.5281/zenodo.200495](https://zenodo.org/records/200495) |
+| 8 | ASDSpeech (Dinstein Lab) | Tier 3 offline within-ASD speech severity vs. ADOS | `n = 136` train + `n = 61` T1/T2 | `data/datasets/asdspeech/` | [github.com/Dinstein-Lab/ASDSpeech](https://github.com/Dinstein-Lab/ASDSpeech) |
+| 9 | Dryad 3D Kinect + RGB Gait ASD vs TD | 3 Balance Beam RGB MediaPipe calibration & cross-sensor eval | `n = 98` (`50` ASD / `48` TD) | `data/datasets/dryad_kinect/` | [DOI: 10.5061/dryad.s7h44j150](https://doi.org/10.5061/dryad.s7h44j150) |
+| 10 | The DREAM Dataset (SND snd1156-1) | Tier 3 offline within-ASD gaze + upper-body kinematics vs. ADOS-G | `n = 61` ASD (`581` evaluated sessions) | `data/datasets/dream/` | [DOI: 10.5878/17p8-6k13](https://doi.org/10.5878/17p8-6k13) |
+
+## 7. Key References and Dataset DOIs
 
 - Jones, W., & Klin, A. (2013). Attention to eyes is present but in decline in 2-6-month-old infants later diagnosed with autism. *Nature*, 504, 427-431. DOI: `10.1038/nature12715`
 - Cilia, F., Carette, R., Elbattah, M., Guerin, J.-L., & Dequen, G. (2022). Eye-Tracking Dataset to Support the Research on Autism Spectrum Disorder. Figshare. DOI: `10.6084/m9.figshare.20113592`
 - NIH Figshare Movie Eye-Tracking Dataset (15 Hz). DOI: `10.35092/yhjc.c.4741556`
+- Deng, S., et al. AV-ASD: Audio-Visual Autism Spectrum Disorder Behavioral Dataset. https://github.com/ShijianDeng/AV-ASD
+- IIIT-Bangalore SARL. SSBD+ (Self-Stimulatory Behaviour Dataset Plus). https://github.com/sarl-iiitb/ssbdplus-dataset
+- Zhao, Y., et al. StimASD: Single-Person Stereotypy Behavioral Video Annotations. https://github.com/iris-zhaoyx/StimASD
 - Bazarevsky, V., et al. (2020). BlazePose: On-device Real-time Body Pose Tracking. `arXiv:2006.10204`
 - Ablavatski, A., et al. (2020). Real-time Pupil Tracking from Monocular Video for Digital Puppetry (MediaPipe Iris). `arXiv:2006.11341`
 - Billing, E., et al. (2020). The DREAM Dataset: Supporting a data-driven study of autism spectrum disorder and robot enhanced therapy. DOI: `10.5878/17p8-6k13`
 - Crosse, M. J., et al. (2022). Linear modeling of neurophysiological responses to speech and other continuous stimuli / AVSRT-Autism. *Communications Biology*, 5:601. DOI: `10.1038/s42003-022-03519-1`; Dataset DOI: `10.6084/m9.figshare.19706680`
-- Eni, M., et al. (2025). Estimating autism severity from speech recordings (ASDSpeech). *Translational Psychiatry*, 15(1). DOI: `10.1038/s41398-025-03233-6`
+- Children Speech Recording Dataset (English Child Speech WAV Corpus). Zenodo. DOI: `10.5281/zenodo.200495` (https://zenodo.org/records/200495)
+- Eni, M., et al. (2025). Estimating autism severity from speech recordings (ASDSpeech). *Translational Psychiatry*, 15(1). DOI: `10.1038/s41398-025-03233-6`; Code/Data: https://github.com/Dinstein-Lab/ASDSpeech
 - Mauch, M., & Dixon, S. (2014). pYIN: A fundamental frequency estimator using probabilistic threshold distributions. *IEEE ICASSP*. DOI: `10.1109/ICASSP.2014.6853678`
 - AbdulRahman, S. A., Hadi, M., & Rajihy, Y. (2020). Dryad 3D Kinect Gait & Full Body Movement ASD vs TD Dataset. DOI: `10.5061/dryad.s7h44j150`
 - Baltrusaitis, T., Ahuja, C., & Morency, L.-P. (2019). Multimodal Machine Learning: A Survey and Taxonomy. *IEEE TPAMI*, 41(2), 423-443. DOI: `10.1109/TPAMI.2018.2798607`

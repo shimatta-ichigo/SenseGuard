@@ -1,0 +1,13 @@
+track_id,station,model_label,n_total,n_pos,n_neg,roc_auc,ci95_low,ci95_high,youden_threshold,youden_tp,youden_fp,youden_tn,youden_fn,youden_sensitivity,youden_specificity,youden_precision,youden_f1,thr050_sensitivity,thr050_specificity,thr050_precision,thr050_f1
+gaze_figshare_1d,Station 1A: Eye Gaze,Figshare 20113592 (1D Fixation Ratio),57,27,30,0.8086,0.684,0.9136,0.4597,20,6,24,7,0.7407,0.8,0.7692,0.7547,0.5926,0.8667,0.8,0.6809
+gaze_figshare_multi,Station 1A: Eye Gaze,Figshare 20113592 (3-Feature Multi),57,27,30,0.8185,0.6926,0.9247,0.5009,20,4,26,7,0.7407,0.8667,0.8333,0.7843,0.7407,0.8333,0.8,0.7692
+gaze_nih_15hz,Station 1A: Eye Gaze,NIH Movie Eye-Tracking (15 Hz),99,36,63,0.6975,0.5802,0.8091,0.5576,19,8,55,17,0.5278,0.873,0.7037,0.6032,0.5833,0.6667,0.5,0.5385
+stimming_raw_physics,Station 1B: Stimming,AV-ASD + SSBD+ + StimASD (Raw Physics),86,68,18,0.6908,0.5764,0.7868,0.9929,33,2,16,35,0.4853,0.8889,0.9429,0.6408,0.5294,0.8333,0.9231,0.6729
+stimming_calibrated_oof,Station 1B: Stimming,AV-ASD + SSBD+ + StimASD (GroupKFold Cal),86,68,18,0.7402,0.616,0.848,0.5648,36,1,17,32,0.5294,0.9444,0.973,0.6857,0.5735,0.7778,0.907,0.7027
+audio_avsrt_1d,Station 2: Audio RT,AVSRT-Autism (1-Chime 1D Delay),409,171,238,0.5869,0.5311,0.643,0.5113,82,75,163,89,0.4795,0.6849,0.5223,0.5,0.5029,0.6513,0.5089,0.5059
+audio_avsrt_3d,Station 2: Audio RT,AVSRT-Autism (3-Chime RT+IQR+Miss),409,171,238,0.6638,0.6103,0.7168,0.447,113,90,148,58,0.6608,0.6218,0.5567,0.6043,0.5029,0.7521,0.5931,0.5443
+balance_dryad_raw_physics,Station 3: Balance & Gait,Dryad Gait (Raw Flat-Floor Physics),98,50,48,0.5156,0.4025,0.6313,0.0742,48,39,9,2,0.96,0.1875,0.5517,0.7007,0.0,1.0,0.0,0.0
+balance_dryad_rgb_mediapipe,Station 3: Balance & Gait,Dryad Gait (RGB MediaPipe Deployed),98,50,48,0.6704,0.5529,0.7888,0.4718,33,9,39,17,0.66,0.8125,0.7857,0.7174,0.58,0.8333,0.7838,0.6667
+balance_dryad_kinect_v2,Station 3: Balance & Gait,Dryad Gait (Kinect v2 3D Upper Bound),98,50,48,0.7338,0.6296,0.8321,0.5708,27,3,45,23,0.54,0.9375,0.9,0.675,0.54,0.8958,0.8438,0.6585
+balance_dryad_kinect_to_rgb,Station 3: Balance & Gait,Dryad Cross-Sensor (Kinect -> RGB),98,50,48,0.6346,0.5216,0.7508,0.4803,32,15,33,18,0.64,0.6875,0.6809,0.6598,0.6,0.6875,0.6667,0.6316
+balance_dryad_rgb_to_kinect,Station 3: Balance & Gait,Dryad Cross-Sensor (RGB -> Kinect),98,50,48,0.6596,0.5445,0.775,0.7402,20,1,47,30,0.4,0.9792,0.9524,0.5634,0.46,0.8958,0.8214,0.5897

@@ -8,7 +8,10 @@ models/*.task
 models/*.joblib
 models/*.onnx
 data/sessions/
-data/datasets/
+data/datasets/*
+!data/datasets/paper_metrics_table.csv
+!data/datasets/paper_metrics_table.json
+!data/datasets/calibration_report.json
 data/hardware_prefs.json
 docs/*.docx
 my_graph.py

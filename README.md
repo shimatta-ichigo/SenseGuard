@@ -11,7 +11,7 @@ SenseGuard is an offline, non-invasive multi-modal behavioral screening prototyp
 
 Built as a team Integrated Design Project (IDP) at the Faculty of Electronics and Computer Technology and Engineering (FTKEK), Universiti Teknikal Malaysia Melaka (UTeM). Physical enclosure and pine balance-beam fabrication were shared across the team; personal engineering scope covered the software, signal processing, dataset calibration, and Raspberry Pi hardware integration:
 
-- Multi-modal feature extraction and portable JSON calibration across 9 public ASD/TD research cohorts (cross-validated ROC-AUC, 95% stratified bootstrap CIs, Youden thresholds, and cross-sensor Kinect-to-RGB evaluation).
+- Multi-modal feature extraction and portable JSON calibration across 10 public ASD/TD research cohorts (cross-validated ROC-AUC, 95% stratified bootstrap CIs, Youden thresholds, and cross-sensor Kinect-to-RGB evaluation).
 - Hands-free two-stage 5-point 2D affine webcam gaze calibration, dual-camera BlazePose balance tracking, and contactless Silero VAD v5 plus Librosa pYIN audio analysis.
 - Offline Starlette and Uvicorn ASGI console (`src/senseguard/web/`), binary WebSocket video streaming, zero-scroll 16:9 Summary dashboard, per-station recording ZIP exports, and pure-Python Bluetooth RFCOMM ESC/POS printing.
 - Automated test suite (`64` unit and ASGI integration tests) and Raspberry Pi 4B `aarch64` provisioning and deployment scripts.
@@ -75,6 +75,23 @@ Station 1A intentionally deploys the 1D fixation-ratio model (`model_1d`, `AUC 0
 
 ![Station Calibration AUC and Bootstrap 95% CI](docs/figures/fig_calibration_auc_ci.png)
 
+## Open Public Datasets Used (10 Cohorts)
+
+Raw multi-GB third-party cohorts (`~8.93 GB`) are excluded from Git under third-party dataset redistribution licenses and GitHub's `100 MB` file limit. Trained calibrators (`models/*_calibrator.json`), aggregate evaluation tables ([data/datasets/paper_metrics_table.csv](data/datasets/paper_metrics_table.csv), [data/datasets/calibration_report.json](data/datasets/calibration_report.json)), and the download/training pipeline (`scripts/train_from_datasets.py`) are committed so every number can be reproduced directly from the original authors:
+
+| # | Public Dataset | Station / Role | Evaluated Cohort | Original Source / DOI |
+| :-: | :--- | :--- | :---: | :--- |
+| 1 | Eye-Tracking ASD (Figshare 20113592) | 1A Eye Gaze calibration | `n = 57` (`27` ASD / `30` TD) | [DOI: 10.6084/m9.figshare.20113592](https://doi.org/10.6084/m9.figshare.20113592) |
+| 2 | NIH Movie Eye-Tracking (15 Hz) | 1A Eye Gaze external eval | `n = 99` (`36` ASD / `63` TD) | [DOI: 10.35092/yhjc.c.4741556](https://doi.org/10.35092/yhjc.c.4741556) |
+| 3 | AV-ASD | 1B Movement & background | `48` clips (`18` stim / `18` bg / `12` aux) | [github.com/ShijianDeng/AV-ASD](https://github.com/ShijianDeng/AV-ASD) |
+| 4 | SSBD+ (IIIT-B SARL) | 1B Movement arm-flapping | `15` single-person clips | [github.com/sarl-iiitb/ssbdplus-dataset](https://github.com/sarl-iiitb/ssbdplus-dataset) |
+| 5 | StimASD | 1B Movement & toe-walking | `50` single-person clips (`35` stim / `15` toe) | [github.com/iris-zhaoyx/StimASD](https://github.com/iris-zhaoyx/StimASD) |
+| 6 | AVSRT-Autism | 2 Child Audio RT calibration | `n = 409` (`171` ASD / `238` NT) | [DOI: 10.6084/m9.figshare.19706680](https://doi.org/10.6084/m9.figshare.19706680) |
+| 7 | Children Speech Recording (Zenodo 200495) | 2 Child Audio TD `F0 IQR` norm | `62` voiced clips (of `671` WAVs) | [DOI: 10.5281/zenodo.200495](https://zenodo.org/records/200495) |
+| 8 | ASDSpeech (Dinstein Lab) | Offline speech ADOS severity | `n = 136` train + `n = 61` T1/T2 | [github.com/Dinstein-Lab/ASDSpeech](https://github.com/Dinstein-Lab/ASDSpeech) |
+| 9 | Dryad 3D Kinect + RGB Gait ASD vs TD | 3 Balance Beam RGB calibration | `n = 98` (`50` ASD / `48` TD) | [DOI: 10.5061/dryad.s7h44j150](https://doi.org/10.5061/dryad.s7h44j150) |
+| 10 | The DREAM Dataset (SND snd1156-1) | Offline gaze + kinematics ADOS-G | `n = 61` ASD (`581` sessions) | [DOI: 10.5878/17p8-6k13](https://doi.org/10.5878/17p8-6k13) |
+
 ## Implementation Notes
 
 The console backend (`src/senseguard/web/server.py`, `engine.py`) uses Starlette and Uvicorn with separate binary WebSocket video streaming (`/ws/video`) and JSON telemetry (`/ws`). This replaces an earlier Streamlit prototype that introduced full-script reruns during live tracking and 5-point gaze calibration.
@@ -98,7 +115,9 @@ Current prosody and motor norms target ages `2-6` years under controlled indoor 
 CITATION.cff                          Academic citation metadata (GitHub "Cite this repository")
 LICENSE                               MIT License
 config/settings.yaml                  Hardware, signal processing, and fusion thresholds
-docs/METHODOLOGY.md                   Fusion equations, 12-track ablation table, DOIs & caveats
+data/datasets/paper_metrics_table.*   Committed 12-track ROC-AUC & bootstrap CI summary logs
+data/datasets/calibration_report.json Aggregate calibration metadata (used by Examiner Proof)
+docs/METHODOLOGY.md                   Fusion equations, 12-track ablation table, 10 dataset DOIs & caveats
 docs/figures/                         Face-free UI screenshots, ROC-AUC and bootstrap CI figures
 models/*_calibrator.json              Portable pure-NumPy calibrated scoring weights
 scripts/                              Model fetcher, Pi setup/deploy, BT printer service, training/eval

@@ -1,0 +1,241 @@
+{
+  "eye_tracking_gaze": {
+    "figshare_20113592": {
+      "dataset": "Eye-Tracking ASD (DOI: 10.6084/m9.figshare.20113592)",
+      "n_matched": 57,
+      "n_asd": 27,
+      "n_td": 30,
+      "td_median_fix_ratio": 0.7777,
+      "asd_median_fix_ratio": 0.5946,
+      "cv_5fold_roc_auc_fix_ratio": 0.8086,
+      "cv_5fold_roc_auc_multi": 0.8185,
+      "calibrator_path": "models/gaze_calibrator.joblib"
+    },
+    "nih_movie_eyetracking_15hz": {
+      "dataset": "NIH Figshare Movie Eye-Tracking (DOI: 10.35092/yhjc.c.4741556)",
+      "n_total": 99,
+      "n_asd": 36,
+      "n_td": 63,
+      "cv_5fold_roc_auc": 0.6975
+    },
+    "note": "Screen corneal-reflection gaze tracking calibrates fixation stability & off-screen risk boundaries."
+  },
+  "avsrt_autism": {
+    "dataset": "AVSRT-Autism (DOI: 10.6084/m9.figshare.19706680)",
+    "n_total": 409,
+    "n_nt": 238,
+    "n_asd": 171,
+    "nt_median_auditory_rt_ms": 324.22,
+    "asd_median_auditory_rt_ms": 380.86,
+    "nt_iqr_ratio_median": 0.381,
+    "child_6_12_nt_median_rt_ms": 433.11,
+    "child_6_12_asd_median_rt_ms": 451.17,
+    "cv_roc_auc_rt_ratio": 0.5869,
+    "cv_accuracy_rt_ratio": 0.5892,
+    "cv_roc_auc_rt_iqr_miss": 0.6638,
+    "calibrator_path": "models/audio_rt_calibrator.json",
+    "note": "AVSRT measures button-press RT to pure auditory cues; SenseGuard maps live 3-chime spoken [median_delay_ratio, iqr_delay_ratio, miss_rate] onto model_3d (AUC 0.6638) and keeps model_1d (AUC 0.5869) for single-cue WAV replay."
+  },
+  "asdspeech": {
+    "dataset": "Dinstein-Lab/ASDSpeech (Proposal Ref [2])",
+    "n_recordings": 136,
+    "feature_shape_per_rec": "100x49 -> 98 summary stats",
+    "cv_5fold_ados_mae": 4.142,
+    "cv_5fold_ados_pearson_r": 0.5115,
+    "cv_5fold_sa_mae": 3.394,
+    "cv_5fold_sa_pearson_r": 0.5423,
+    "shared_8feat_css_mae": 1.593,
+    "shared_8feat_css_pearson_r": 0.222,
+    "holdout_longitudinal": {
+      "T1": {
+        "n_recordings": 61,
+        "ados_pearson_r": 0.4605,
+        "ados_mae": 4.419,
+        "sa_pearson_r": 0.4184,
+        "sa_mae": 3.989
+      },
+      "T2": {
+        "n_recordings": 61,
+        "ados_pearson_r": 0.6297,
+        "ados_mae": 3.483,
+        "sa_pearson_r": 0.5886,
+        "sa_mae": 3.038
+      }
+    },
+    "shared_features": [
+      "mean_Pitch",
+      "Pitch_var",
+      "NormedPitch_var",
+      "mean_MinPitch",
+      "mean_MaxPitch",
+      "mean_ZCR",
+      "ZCR_var",
+      "mean_LengthInRange"
+    ],
+    "model_path": "models/asdspeech_severity_model.joblib",
+    "note": "Severity regression within diagnosed ASD cohort + independent longitudinal T1/T2 validation."
+  },
+  "zenodo_child_speech": {
+    "dataset": "Children Speech Recording (Zenodo 200495)",
+    "total_wavs_in_archive": 671,
+    "n_voiced_evaluated_16khz": 62,
+    "median_f0_hz": 257.98,
+    "f0_iqr_p25_p50_p75_hz": [
+      14.82,
+      20.6,
+      33.61
+    ],
+    "median_zcr": 0.0715,
+    "calibrated_expected_pitch_iqr_hz": 21.5,
+    "median_td_prosody_risk": 4.19,
+    "low_risk_specificity_pct": 75.8
+  },
+  "video_behavior_benchmarks": {
+    "dataset": "AV-ASD + SSBD+ + StimASD (single-person filtered)",
+    "clips_evaluated": {
+      "av_asd_stimming": 18,
+      "ssbd_plus_stimming": 15,
+      "stimasd_armflapping": 15,
+      "stimasd_headbanging": 10,
+      "stimasd_rocking": 10,
+      "stimasd_toewalking": 15,
+      "av_asd_eye_avoidance": 6,
+      "av_asd_verbal_non_responsive": 6,
+      "av_asd_background": 18
+    },
+    "stimming_benchmark": {
+      "pos_completed": 68,
+      "neg_completed": 18,
+      "raw_pos_mean_risk": 52.57,
+      "raw_neg_mean_risk": 16.55,
+      "raw_physics_roc_auc": 0.6908,
+      "calibrated_oof_group_cv_roc_auc": 0.7402,
+      "calibrator_path": "models/stimming_calibrator.joblib"
+    },
+    "gaze_youtube_caveat_benchmark": {
+      "pos_completed": 4,
+      "neg_completed": 1,
+      "pos_mean_risk": 41.06,
+      "neg_mean_risk": 15.32,
+      "roc_auc": null,
+      "note": "In-the-wild YouTube clips lack a fixed monitor target; see Figshare/NIH eye-tracking calibration."
+    },
+    "audio_youtube_caveat_benchmark": {
+      "pos_completed": 6,
+      "neg_completed": 3,
+      "pos_mean_risk": 19.83,
+      "neg_mean_risk": 50.0,
+      "roc_auc": 0.25,
+      "note": "Raw YouTube audio lacks cue onset t0 and contains background speech/music."
+    },
+    "balance_toewalking_caveat_benchmark": {
+      "pos_completed": 15,
+      "neg_completed": 18,
+      "pos_mean_risk": 90.81,
+      "neg_mean_risk": 80.01,
+      "roc_auc": 0.6889,
+      "note": "Free-play YouTube clips are not controlled narrow-beam walking; see dryad_balance_gait (DOI: 10.5061/dryad.s7h44j150) for frontal gait calibration."
+    },
+    "details_csv": "data/datasets/video_eval_details.csv"
+  },
+  "dream_multimodal_ados": {
+    "dataset": "The DREAM Dataset (DOI: 10.5878/17p8-6k13)",
+    "n_children_asd": 61,
+    "n_sht_human_therapist": 31,
+    "n_ret_robot": 30,
+    "total_sessions_in_archive": 3121,
+    "sessions_evaluated": 581,
+    "age_months_range": [
+      34.0,
+      76.0
+    ],
+    "median_stimming_physics_risk": 35.77,
+    "cv_5fold_ados_total": {
+      "gaze_only": {
+        "pearson_r": 0.2053,
+        "p_value": 0.1125,
+        "mae": 2.929
+      },
+      "upper_body_kin_only": {
+        "pearson_r": 0.1816,
+        "p_value": 0.1614,
+        "mae": 2.895
+      },
+      "combined_gaze_plus_kin": {
+        "pearson_r": 0.2344,
+        "p_value": 0.0691,
+        "mae": 2.861
+      }
+    },
+    "cv_5fold_ados_stereotype": {
+      "upper_body_kin_only": {
+        "pearson_r": 0.2499,
+        "p_value": 0.0521,
+        "mae": 1.134
+      },
+      "combined_gaze_plus_kin": {
+        "pearson_r": 0.2011,
+        "p_value": 0.1201,
+        "mae": 1.145
+      }
+    },
+    "cv_5fold_ados_comm": {
+      "combined_gaze_plus_kin": {
+        "pearson_r": 0.2509,
+        "p_value": 0.0511,
+        "mae": 1.446
+      }
+    },
+    "univariate_biomarkers": {
+      "wrist_speed_med_vs_ados_total": {
+        "r": 0.3206,
+        "p": 0.0118
+      },
+      "head_speed_med_vs_ados_stereotype": {
+        "r": 0.3072,
+        "p": 0.016
+      },
+      "eye_head_div_vs_ados_total": {
+        "r": 0.2661,
+        "p": 0.0382
+      },
+      "on_target_gaze_vs_ados_total": {
+        "r": -0.2471,
+        "p": 0.0549
+      }
+    },
+    "model_path": "models/dream_multimodal_ados_model.joblib",
+    "note": "ASD-only clinical severity cohort (0 TD controls); validates simultaneous Gaze + Upper-Body kinematics vs ADOS-G."
+  },
+  "dryad_balance_gait": {
+    "dataset": "Dryad 3D Kinect Gait & Full Body Movement (DOI: 10.5061/dryad.s7h44j150)",
+    "n_subjects": 98,
+    "n_asd": 50,
+    "n_td": 48,
+    "feature_names": [
+      "elbow_angle_mean",
+      "elbow_asym_mean",
+      "wrist_height_mean",
+      "arm_spread_std"
+    ],
+    "raw_physics_roc_auc": 0.5156,
+    "cv_5fold_roc_auc_rgb_mediapipe": 0.6704,
+    "cv_5fold_roc_auc_kinect_v2": 0.7338,
+    "cross_sensor_kinect_to_rgb_auc": 0.6346,
+    "cross_sensor_rgb_to_kinect_auc": 0.6596,
+    "asd_median_features_rgb": {
+      "elbow_angle_mean": 137.3566,
+      "elbow_asym_mean": 23.8434,
+      "wrist_height_mean": 0.7393,
+      "arm_spread_std": 0.4451
+    },
+    "td_median_features_rgb": {
+      "elbow_angle_mean": 160.6269,
+      "elbow_asym_mean": 14.7166,
+      "wrist_height_mean": 0.9313,
+      "arm_spread_std": 0.3853
+    },
+    "calibrator_path": "models/balance_calibrator.json",
+    "note": "Evaluated strictly on 100 original non-augmented children (50 ASD / 50 TD; augmentation/1..7 excluded). Trained on 4 sensor-invariant arm-guard posture features extracted with live MediaPipe PoseLandmarker Lite and cross-sensor verified against Kinect v2 3D ground truth."
+  }
+}
