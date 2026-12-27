@@ -166,3 +166,13 @@ If you reference SenseGuard in academic work, use GitHub's **Cite this repositor
   url          = {https://github.com/shimatta-ichigo/SenseGuard}
 }
 ```
+
+## Star History
+
+<a href="https://www.star-history.com/#shimatta-ichigo/SenseGuard&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=shimatta-ichigo/SenseGuard&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=shimatta-ichigo/SenseGuard&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=shimatta-ichigo/SenseGuard&type=Date" />
+ </picture>
+</a>
