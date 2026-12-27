@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install native audio and OpenCV runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libportaudio2 libsndfile1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Compile-check Python sources
+        run: python -m compileall -q src
+
+      - name: Syntax-check frontend JavaScript and verify DOM ID parity
+        run: |
+          node --check src/senseguard/web/static/app.js
+          python - <<'PY'
+          import pathlib, re
+          html = pathlib.Path("src/senseguard/web/static/index.html").read_text("utf-8")
+          js = pathlib.Path("src/senseguard/web/static/app.js").read_text("utf-8")
+          ids = set(re.findall(r'id="([^"]+)"', html))
+          refs = set(re.findall(r'\$\("([^"]+)"\)', js))
+          missing = sorted(refs - ids)
+          print(f"DOM ID parity OK: {len(refs)} referenced IDs checked, {len(missing)} missing")
+          assert not missing, f"Missing DOM IDs: {missing}"
+          PY
+
+      - name: Run unit and ASGI integration test suite
+        run: pytest -q

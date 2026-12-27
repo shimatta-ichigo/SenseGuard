@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use SenseGuard or its calibration pipeline in academic work, please cite this repository."
+type: software
+title: "SenseGuard: Offline Multi-Modal Behavioral Screening Prototype for Early ASD Indicators"
+version: "0.1.0"
+date-released: "2026-12-27"
+license: MIT
+repository-code: "https://github.com/shimatta-ichigo/SenseGuard"
+url: "https://github.com/shimatta-ichigo/SenseGuard"
+authors:
+  - family-names: "Shahril"
+    given-names: "Fath"
+    affiliation: "Faculty of Electronics and Computer Technology and Engineering (FTKEK), Universiti Teknikal Malaysia Melaka (UTeM)"
+keywords:
+  - autism-screening
+  - multimodal-fusion
+  - computer-vision
+  - edge-ai
+  - raspberry-pi
+  - mediapipe
+  - audio-processing
+  - clinical-decision-support
+abstract: >-
+  SenseGuard is an offline, non-invasive multi-modal behavioral screening prototype
+  running on Raspberry Pi 4 Model B (8 GB). It combines eye gaze tracking (2-stage
+  5-point 2D affine calibration), upper-body repetitive movement spectral analysis,
+  contactless child auditory reaction and vocal prosody scoring, and dual-camera
+  postural balance tracking via renormalized decision-level weighted fusion.
